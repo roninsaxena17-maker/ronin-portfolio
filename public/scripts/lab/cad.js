@@ -14,6 +14,7 @@ option('Assembly',Object.values(models).map(m=>m.title),model.title,title=>{
 fill('extra','<p>'+(model.file?(model.file==='assembly.js'?'Original STL geometry · colours, part groups, names and paths inferred from location.':'Imported model · check component offsets in cad.js.'):'Interactive concept model — illustrative geometry')+'</p><p>'+model.notes+'</p><a href="projects/'+slug+'.html">View project ↗</a>');
 const statusCAD=$lab('loading');
 function failCAD(){
+ if(query.has('embed')){statusCAD.innerHTML='WebGL unavailable. See the project illustration above.';$lab('viewport').hidden=true;return}
  statusCAD.innerHTML='Viewer unavailable. Check WebGL 2, the model and connectivity to jsDelivr. <a href="projects/'+slug+'.html">Open project illustration →</a>';
  $lab('viewport').hidden=true;
 }
@@ -214,10 +215,47 @@ async function inspectCAD(){
   [...$lab('tools').children].slice(0,4).forEach(b=>b.hidden=true);
   statusCAD.textContent+=' · No separation paths configured';
  }
+ // Embedded project pages share the actual lab assembly and its part offsets.
+ let advanceDrawing=()=>{};
+ if(query.has('embed')){
+  const bar=$lab('viewTools');bar.replaceChildren();
+  const label=document.createElement('label'),range=document.createElement('input');
+  range.type='range';range.min=0;range.max=100;range.step=1;
+  label.append('Drawing to solid',range);bar.after(label);
+  const styles=parts.flatMap(p=>p.material.map(m=>({m,color:m.color.clone()})));
+  let progress=0,goal=reduced?0:1;
+  function drawStage(t){
+   progress=t;range.value=Math.round(t*100);
+   const wire=t<.68;
+   for(const {m,color} of styles){
+    m.wireframe=wire;
+    m.color.copy(color).lerp(new T.Color(0x62cbff),1-clamp((t-.56)*2.4,0,1));
+   }
+   // Start with the complete plan. Reveal the raised geometry across a moving scan line.
+   viewport.style.backgroundSize=(23+9*t)+'px '+(23+9*t)+'px';
+   canvas.style.filter='brightness('+(1.32-.32*t)+')';
+   grid.visible=t>.15;shadow.visible=!wire;key.castShadow=!wire;
+   amount.percent=38*Math.sin(Math.PI*t);positionParts();
+   const angle=clamp(t*2,0,1);
+   view([angle,1-.14*angle,-.001-1.3*angle],V(),fit()*(1.12-.12*t),true);
+   [...bar.children].forEach((b,i)=>b.classList.toggle('on',i===(t<.25?0:wire?1:2)));
+  }
+  function go(t){goal=t;if(reduced)drawStage(t)}
+  buttons('viewTools',{Blueprint:()=>go(0),Wireframe:()=>go(.5),Solid:()=>go(1)});
+  range.oninput=()=>{goal=+range.value/100;drawStage(goal)};
+  advanceDrawing=dt=>{
+   if(progress===goal)return;
+   const step=dt/1.48;
+   drawStage(Math.abs(goal-progress)<=step?goal:progress+Math.sign(goal-progress)*step);
+  };
+  drawStage(0);
+  if(!reduced)canvas.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:470,easing:'ease-out'});
+ }
  const axis=$lab('axis').getContext('2d');
  let disposed=false;
  loop(dt=>{
   if(disposed)return;
+  advanceDrawing(dt);
   if(playing){
    amount.percent=clamp(amount.percent+direction*dt*82,0,100);sync();positionParts();
    if(amount.percent===0||amount.percent===100)playing=false;

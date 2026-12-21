@@ -248,7 +248,7 @@
   const interests='Robotics, embedded systems, AI and software engineering.';
   const external=url=>window.open(url,'_blank','noopener,noreferrer');
   const commands=new Map([
-    ['help',()=>output('Recruiter   recruiter  overview  quickview\nTheme     theme  theme dark  theme light  theme system\nProfile   whoami  about  skills  education  experience  achievements\nExplore   projects  ls  cd <section>\nLab       lab  pid  neural  perceptron  steering  cad  models  gallery  github stats\nConnect   contact  github  linkedin  resume\nSystem    date  neofetch  clear  exit\nUse ↑ and ↓ for history, Tab to complete.')],
+    ['help',()=>output('Extras    launch hazardscout  mission  blueprint  engineer  systeminfo  coffee  secret  sudo hire ronin\nRecruiter   recruiter  overview  quickview\nTheme     theme  theme dark  theme light  theme system\nProfile   whoami  about  skills  education  experience  achievements\nExplore   projects  ls  cd <section>\nLab       lab  pid  neural  perceptron  steering  cad  models  gallery  github stats\nConnect   contact  github  linkedin  resume\nSystem    date  neofetch  clear  exit\nUse ↑ and ↓ for history, Tab to complete.')],
     ['whoami',()=>output(bio+'\n'+interests)],
     ['about',()=>output('I’m a first-year engineering student in Bengaluru. I enjoy the point where a design leaves the screen and starts moving on a workshop floor.')],
     ['skills',()=>output('Python · HTML · CSS · JavaScript · ESP32 · Arduino · Sensors · Motor control · Circuit design · OpenCV · Machine learning · Fusion 360 · CAD · Git · GitHub · VS Code · CLI')],
@@ -271,6 +271,13 @@
   ]);
   // Shared shortcuts for the palette and Ronin OS.
   const experiments={pid:'PID simulator',neural:'Neural network',perceptron:'Perceptron playground',steering:'Steering simulator',cad:'CAD viewer',models:'Models',gallery:'Gallery','github stats':'GitHub stats'};
+  const launchRover=()=>location.assign(page('Twin'));
+  commands.set('launch hazardscout',launchRover);
+  commands.set('mission',()=>output('Survey the bay, find the gas zone, cross the gates and return home. Type launch hazardscout.'));
+  commands.set('systeminfo',()=>output(innerWidth+' × '+innerHeight+' px · '+document.documentElement.dataset.theme+' · static portfolio'));
+  commands.set('secret',()=>output('Outside the terminal try Shift+E, Shift+B or type R then S.'));
+  for(const mode of ['engineer','blueprint'])commands.set(mode,()=>window.dispatchEvent(new Event('toggle-'+mode)));
+  window.addEventListener('rover-alert',()=>tone(520,320,.14));
   const overview=()=>location.assign(page('Recruiter'));
   for(const command of ['recruiter','overview','quickview','cd recruiter'])commands.set(command,overview);
   commands.set('theme',()=>output('Theme · '+theme.mode+' ('+document.documentElement.dataset.theme+')'));
@@ -327,6 +334,7 @@
   const results=add(palette,'div','matches');
   add(palette,'div','keynote','↑ ↓ Navigate     ↵ Select     Esc Close');
   const actions=[
+    ['Lab','Launch HazardScout Digital Twin','project',launchRover],
     ['Navigation','Recruiter · 60-second overview','page',overview],
     ...theme.choices.map(mode=>['Appearance','Theme '+mode,'page',()=>theme.set(mode)]),
     ...Object.entries(experiments).map(([key,title])=>['Lab',title,'project',()=>{

@@ -9,18 +9,18 @@
     <meta name="theme-color" content="#080d18">
     <meta property="og:title" content="HazardScout | Ronin Saxena · Engineering Portfolio">
     <meta property="og:description" content="A Wi-Fi rover that streams live video and sensor readings to a browser dashboard.">
-    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/share/hazardscout.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="Ronin Saxena · Engineering portfolio with a layered processor">
+    <meta property="og:image:alt" content="HazardScout · Remote inspection over Wi-Fi · Ronin Saxena">
     <meta property="og:url" content="https://ronin-portfolio-phi.vercel.app/projects/hazardscout.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ronin Saxena">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="HazardScout | Ronin Saxena · Engineering Portfolio">
     <meta name="twitter:description" content="A Wi-Fi rover that streams live video and sensor readings to a browser dashboard.">
-    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/share/hazardscout.png">
     <script src="../scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles/style.css">
     <link rel="stylesheet" href="../styles/motion.css">
@@ -31,6 +31,8 @@
     <link rel="stylesheet" href="../styles/lab.css">
     <link rel="stylesheet" href="../styles/showcase.css">
     <script defer src="../scripts/showcase.js"></script>
+    <link rel="stylesheet" href="../styles/extras.css">
+    <script defer src="../scripts/extras.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -69,6 +71,7 @@
       <div class="feature">
         <div>
           <h1>HazardScout</h1>
+          <small id="reading" class="label"></small>
           <p>A Wi-Fi rover that streams live video and sensor readings to a browser dashboard.</p>
           <ul class="tags">
             <li>ESP32</li>
@@ -83,6 +86,29 @@
       <!-- Project notes. Add verified repository and demo links below. -->
       <div class="actions experiments"><a class="btn primary" href="../lab.html?exp=cad&amp;model=hazardscout">Explore in 3D</a><a class="btn" href="../lab.html">Engineering Lab</a></div>
       <div id="gallery" data-project="hazardscout"></div><script defer src="../scripts/media.js"></script>
+      <div class="actions experiments report-links"><a class="btn primary" href="../twin.html">Launch Digital Twin →</a>
+        <a class="btn" download href="../assets/reports/hazardscout.pdf">Download Engineering Report</a>
+        <button class="btn" data-share="hazardscout">Share project</button>
+      </div>
+      <section id="architecture" class="instrument">
+        <small>01 / SYSTEM FLOW</small><h2>How it works</h2>
+        <p>Select a stage to trace its connections.</p>
+        <div class="flow" data-edges="01 12 24 34 45">
+          <svg aria-hidden="true"></svg>
+          <button data-note="The ultrasonic sensor checks clearance. The MQ-2 responds to gases and smoke, while the IMU senses movement."><small>01</small>Sensors</button>
+          <button data-note="The microcontroller connects the sensor and drive electronics to the control system."><small>02</small>ESP32</button>
+          <button data-note="The wireless link carries readings toward the browser and driving instructions back to the rover."><small>03</small>Wi-Fi</button>
+          <button data-note="The camera streams a forward view to the browser alongside the sensor readings."><small>04</small>ESP32-CAM</button>
+          <button data-note="The operator compares the image and alerts before steering. The last arrow represents the return command through Wi-Fi and the controller."><small>05</small>Dashboard</button>
+          <button data-note="The drive system moves the chassis. Changes in position affect the next readings."><small>06</small>Motors</button>
+        </div>
+        <p class="explain" aria-live="polite"></p>
+      </section>
+      <section class="instrument build">
+        <small>02 / ORIGINAL STL GEOMETRY</small><h2>Blueprint to assembly</h2>
+        <button class="load-model" data-model="hazardscout">Load interactive blueprint →</button>
+        <p>Explore the drawing, wireframe and solid model. Drag to orbit in 3D.</p>
+      </section>
       <div class="rows">
         <section>
           <h2>The problem</h2>

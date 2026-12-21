@@ -9,18 +9,18 @@
     <meta name="theme-color" content="#080d18">
     <meta property="og:title" content="LLM Playground | Ronin Saxena · Engineering Portfolio">
     <meta property="og:description" content="A browser playground for testing prompts, streaming replies from Groq and tracking response time and token usage.">
-    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/share/llm-playground.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="Ronin Saxena · Engineering portfolio with a layered processor">
+    <meta property="og:image:alt" content="LLM Playground · Streaming responses and token usage · Ronin Saxena">
     <meta property="og:url" content="https://ronin-portfolio-phi.vercel.app/projects/llm-playground.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ronin Saxena">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="LLM Playground | Ronin Saxena · Engineering Portfolio">
     <meta name="twitter:description" content="A browser playground for testing prompts, streaming replies from Groq and tracking response time and token usage.">
-    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/share/llm-playground.png">
     <script src="../scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles/style.css">
     <link rel="stylesheet" href="../styles/motion.css">
@@ -31,6 +31,8 @@
     <link rel="stylesheet" href="../styles/lab.css">
     <link rel="stylesheet" href="../styles/showcase.css">
     <script defer src="../scripts/showcase.js"></script>
+    <link rel="stylesheet" href="../styles/extras.css">
+    <script defer src="../scripts/extras.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -68,6 +70,7 @@
       <div class="feature">
         <div>
           <h1>LLM Playground</h1>
+          <small id="reading" class="label"></small>
           <p>A browser playground for testing prompts, streaming replies from Groq and tracking response time and token usage.</p>
           <ul class="tags">
             <li>JavaScript</li>
@@ -86,6 +89,24 @@
       </div>
       <div class="actions experiments"><a class="btn" href="../lab.html">Engineering Lab</a><a class="btn" href="../lab.html?exp=perceptron">Try Perceptron</a></div>
       <div id="gallery" data-project="llm-playground"></div><script defer src="../scripts/media.js"></script>
+      <div class="actions experiments report-links">
+        <a class="btn" download href="../assets/reports/llm-playground.pdf">Download Engineering Report</a>
+        <button class="btn" data-share="llm-playground">Share project</button>
+      </div>
+      <section id="architecture" class="instrument">
+        <small>01 / SYSTEM FLOW</small><h2>How it works</h2>
+        <p>Select a stage to trace its connections.</p>
+        <div class="flow" data-edges="01 12 23 34 35">
+          <svg aria-hidden="true"></svg>
+          <button data-note="The local analysis counts answered examples while you edit the prompt. This works without an API key."><small>01</small>Prompt</button>
+          <button data-note="The browser builds the request using the selected model, conversation and supported controls."><small>02</small>Parameters</button>
+          <button data-note="The browser sends requests directly to Groq with the key provided at runtime."><small>03</small>Groq API</button>
+          <button data-note="Network chunks can split an event. The client waits for a complete line before parsing it."><small>04</small>Event stream</button>
+          <button data-note="The reply grows as text arrives. Cancelling keeps the portion already displayed."><small>05</small>Response</button>
+          <button data-note="The dashboard reads usage data returned by the service. A cancelled response may end before usage arrives."><small>06</small>Token usage</button>
+        </div>
+        <p class="explain" aria-live="polite"></p>
+      </section>
       <div class="rows">
         <section>
           <h2>Try an experiment</h2>

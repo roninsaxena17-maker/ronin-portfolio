@@ -105,6 +105,7 @@ function preview(canvas,i){
 }
 if(!active){
  bench.innerHTML='<small>RS / INTERACTIVE SYSTEMS</small><h1>Engineering Lab</h1><div class="lab-grid"></div>';
+ bench.querySelector("h1").insertAdjacentHTML("afterend",'<div class="actions experiments"><a class="btn primary" href="twin.html">Launch Digital Twin →</a><span>HazardScout · Simulated rover</span></div>');
  labs.forEach(([key,title,desc,tags],i)=>{
   const a=document.createElement('section');a.className='experiment';
   const url=i<5?'lab.html?exp='+key:key;

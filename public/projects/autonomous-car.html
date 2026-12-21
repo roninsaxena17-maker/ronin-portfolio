@@ -9,18 +9,18 @@
     <meta name="theme-color" content="#080d18">
     <meta property="og:title" content="Autonomous Car | Ronin Saxena · Engineering Portfolio">
     <meta property="og:description" content="Our entry for IIT Bombay’s Urban Autonomous Mobility Challenge uses camera and depth data to navigate a model road.">
-    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/share/autonomous-car.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="Ronin Saxena · Engineering portfolio with a layered processor">
+    <meta property="og:image:alt" content="Autonomous Car · Lane perception and depth sensing · Ronin Saxena">
     <meta property="og:url" content="https://ronin-portfolio-phi.vercel.app/projects/autonomous-car.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ronin Saxena">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Autonomous Car | Ronin Saxena · Engineering Portfolio">
     <meta name="twitter:description" content="Our entry for IIT Bombay’s Urban Autonomous Mobility Challenge uses camera and depth data to navigate a model road.">
-    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/share/autonomous-car.png">
     <script src="../scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles/style.css">
     <link rel="stylesheet" href="../styles/motion.css">
@@ -31,6 +31,8 @@
     <link rel="stylesheet" href="../styles/lab.css">
     <link rel="stylesheet" href="../styles/showcase.css">
     <script defer src="../scripts/showcase.js"></script>
+    <link rel="stylesheet" href="../styles/extras.css">
+    <script defer src="../scripts/extras.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -69,6 +71,7 @@
       <div class="feature">
         <div>
           <h1>Autonomous Car</h1>
+          <small id="reading" class="label"></small>
           <p>Our entry for IIT Bombay’s Urban Autonomous Mobility Challenge uses camera and depth data to navigate a model road.</p>
           <ul class="tags">
             <li>Jetson Orin Nano</li>
@@ -83,6 +86,29 @@
       <!-- Project notes. Add verified repository and demo links below. -->
       <div class="actions experiments"><a class="btn primary" href="../lab.html?exp=cad&amp;model=autonomous-car">Explore in 3D</a><a class="btn" href="../lab.html">Engineering Lab</a><a class="btn" href="../lab.html?exp=steering">Try Steering</a><a class="btn" href="#gallery">Build photos</a></div>
       <div id="gallery" data-project="autonomous-car"></div><script defer src="../scripts/media.js"></script>
+      <div class="actions experiments report-links">
+        <a class="btn" download href="../assets/reports/autonomous-car.pdf">Download Engineering Report</a>
+        <button class="btn" data-share="autonomous-car">Share project</button>
+      </div>
+      <section id="architecture" class="instrument">
+        <small>01 / SYSTEM FLOW</small><h2>How it works</h2>
+        <p>Select a stage to trace its connections.</p>
+        <div class="flow" data-edges="01 12 23 34 45">
+          <svg aria-hidden="true"></svg>
+          <button data-note="The RealSense D455F supplies images and depth data for inspecting the test course."><small>01</small>RealSense</button>
+          <button data-note="The Jetson Orin Nano provides onboard processing for perception."><small>02</small>Jetson</button>
+          <button data-note="The team checked lane markings and depth on the dashboard during dry runs. Automated driving from these estimates remains in development."><small>03</small>OpenCV</button>
+          <button data-note="The team established serial communication. Sending calibrated driving instructions is a further integration step."><small>04</small>Serial link</button>
+          <button data-note="The ESP32 is the intended interface to the motors. A successful serial test alone does not demonstrate closed-loop control."><small>05</small>ESP32</button>
+          <button data-note="Motor control and stopping-distance calibration are still in progress. The team reached the UAMC semifinals."><small>06</small>Drive · planned</button>
+        </div>
+        <p class="explain" aria-live="polite"></p>
+      </section>
+      <section class="instrument build">
+        <small>02 / ILLUSTRATIVE CONCEPT MODEL</small><h2>Blueprint to assembly</h2>
+        <button class="load-model" data-model="autonomous-car">Load interactive blueprint →</button>
+        <p>Explore the drawing, wireframe and solid model. Drag to orbit in 3D.</p>
+      </section>
       <div class="rows">
         <section>
           <h2>The problem</h2>

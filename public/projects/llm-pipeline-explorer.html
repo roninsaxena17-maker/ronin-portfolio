@@ -9,18 +9,18 @@
     <meta name="theme-color" content="#080d18">
     <meta property="og:title" content="LLM Pipeline Explorer | Ronin Saxena · Engineering Portfolio">
     <meta property="og:description" content="An interactive tool for breaking text into tokens and comparing sentences by spelling or meaning in 3D.">
-    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/share/llm-pipeline-explorer.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="Ronin Saxena · Engineering portfolio with a layered processor">
+    <meta property="og:image:alt" content="LLM Pipeline Explorer · From tokens to sentence similarity · Ronin Saxena">
     <meta property="og:url" content="https://ronin-portfolio-phi.vercel.app/projects/llm-pipeline-explorer.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ronin Saxena">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="LLM Pipeline Explorer | Ronin Saxena · Engineering Portfolio">
     <meta name="twitter:description" content="An interactive tool for breaking text into tokens and comparing sentences by spelling or meaning in 3D.">
-    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/share/llm-pipeline-explorer.png">
     <script src="../scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles/style.css">
     <link rel="stylesheet" href="../styles/motion.css">
@@ -31,6 +31,8 @@
     <link rel="stylesheet" href="../styles/lab.css">
     <link rel="stylesheet" href="../styles/showcase.css">
     <script defer src="../scripts/showcase.js"></script>
+    <link rel="stylesheet" href="../styles/extras.css">
+    <script defer src="../scripts/extras.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -68,6 +70,7 @@
       <div class="feature">
         <div>
           <h1>LLM Pipeline Explorer</h1>
+          <small id="reading" class="label"></small>
           <p>An interactive tool for breaking text into tokens and comparing sentences by spelling or meaning in 3D.</p>
           <ul class="tags">
             <li>JavaScript</li>
@@ -86,6 +89,24 @@
       </div>
       <div class="actions experiments"><a class="btn" href="../lab.html">Engineering Lab</a><a class="btn" href="../lab.html?exp=neural">Try Neural</a></div>
       <div id="gallery" data-project="llm-pipeline"></div><script defer src="../scripts/media.js"></script>
+      <div class="actions experiments report-links">
+        <a class="btn" download href="../assets/reports/llm-pipeline-explorer.pdf">Download Engineering Report</a>
+        <button class="btn" data-share="llm-pipeline-explorer">Share project</button>
+      </div>
+      <section id="architecture" class="instrument">
+        <small>01 / SYSTEM FLOW</small><h2>How it works</h2>
+        <p>Select a stage to trace its connections.</p>
+        <div class="flow" data-edges="01 12 34 45">
+          <svg aria-hidden="true"></svg>
+          <button data-note="The training examples provide word counts for the tokenizer."><small>01</small>Training text</button>
+          <button data-note="Frequent tokens receive IDs. Moving the slider changes which words remain in the vocabulary."><small>02</small>Vocabulary</button>
+          <button data-note="Unknown words break into smaller pieces. This teaching tokenizer is separate from the embedding model."><small>03</small>Token chips</button>
+          <button data-note="The sentence list feeds a separate experiment. Spelling mode hashes character triples into 64 buckets. Meaning mode uses MiniLM."><small>04</small>Embeddings</button>
+          <button data-note="Principal component analysis projects vectors onto three axes. Pair rankings use the original full vectors."><small>05</small>PCA</button>
+          <button data-note="Plotly shows a point for each sentence. Compare the orange query point with the ranked neighbours to see what projection can hide."><small>06</small>3D plot</button>
+        </div>
+        <p class="explain" aria-live="polite"></p>
+      </section>
       <div class="rows">
         <section>
           <h2>The question</h2>

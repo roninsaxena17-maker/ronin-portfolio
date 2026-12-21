@@ -9,18 +9,18 @@
     <meta name="theme-color" content="#080d18">
     <meta property="og:title" content="The Digital Detective | Ronin Saxena · Engineering Portfolio">
     <meta property="og:description" content="My SNAI Diwali project explores computer systems through nine missions, including a Python number converter.">
-    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/share/digital-detective.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="Ronin Saxena · Engineering portfolio with a layered processor">
+    <meta property="og:image:alt" content="The Digital Detective · Nine missions in computer systems · Ronin Saxena">
     <meta property="og:url" content="https://ronin-portfolio-phi.vercel.app/projects/digital-detective.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ronin Saxena">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The Digital Detective | Ronin Saxena · Engineering Portfolio">
     <meta name="twitter:description" content="My SNAI Diwali project explores computer systems through nine missions, including a Python number converter.">
-    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/share/digital-detective.png">
     <script src="../scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles/style.css">
     <link rel="stylesheet" href="../styles/motion.css">
@@ -31,6 +31,8 @@
     <link rel="stylesheet" href="../styles/lab.css">
     <link rel="stylesheet" href="../styles/showcase.css">
     <script defer src="../scripts/showcase.js"></script>
+    <link rel="stylesheet" href="../styles/extras.css">
+    <script defer src="../scripts/extras.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +68,7 @@
       <div class="feature">
         <div>
           <h1>The Digital Detective</h1>
+          <small id="reading" class="label"></small>
           <p>How does a computer represent a number? What happens when I request a website? I explored these questions across nine missions for my SNAI Diwali project.</p>
           <ul class="tags"><li>Python</li><li>Terminal</li><li>Git</li><li>Networking</li></ul>
           <div class="actions experiments">
@@ -98,6 +101,24 @@
           document.getElementById('validation').textContent = valid ? '' : 'Enter a whole number greater than zero.';
         });
       </script>
+      <div class="actions experiments report-links">
+        <a class="btn" download href="../assets/reports/digital-detective.pdf">Download Engineering Report</a>
+        <button class="btn" data-share="digital-detective">Share project</button>
+      </div>
+      <section id="architecture" class="instrument">
+        <small>01 / SYSTEM FLOW</small><h2>How it works</h2>
+        <p>Select a stage to trace its connections.</p>
+        <div class="flow" data-edges="01 12 23 34 45">
+          <svg aria-hidden="true"></svg>
+          <button data-note="Missions 00 and 01 establish the workspace and trace how a computer handles data."><small>01</small>Workspace</button>
+          <button data-note="Missions 02 and 03 cover terminal commands, file operations, the OS and permissions."><small>02</small>Terminal</button>
+          <button data-note="Mission 04 runs hello.py and compares execution models."><small>03</small>Python</button>
+          <button data-note="Mission 05 uses number_converter.py to represent one integer in different bases."><small>04</small>Number bases</button>
+          <button data-note="Missions 06 and 07 cover Git workflows, DNS lookups and the steps behind a web request."><small>05</small>Git and DNS</button>
+          <button data-note="Mission 08 ties the earlier exercises together. The arrows trace the learning sequence."><small>06</small>Final report</button>
+        </div>
+        <p class="explain" aria-live="polite"></p>
+      </section>
       <div class="rows">
         <section><h2>00–03 · Computer basics</h2><p>I set up my workspace, traced how a computer takes in and processes data, and practised using terminal commands to manage files and inspect permissions.</p></section>
         <section><h2>04–05 · Programs and data</h2><p>I ran Python scripts, compared compilers and interpreters, and explored how computers encode text and numbers.</p></section>

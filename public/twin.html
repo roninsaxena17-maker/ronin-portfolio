@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HazardScout Digital Twin | Ronin Saxena · Engineering Portfolio</title>
+    <meta name="description" content="Drive an illustrative HazardScout rover in a simulated industrial test bay.">
+    <link rel="canonical" href="https://ronin-portfolio-phi.vercel.app/twin.html">
+    <meta name="theme-color" content="#080d18">
+    <meta property="og:title" content="HazardScout Digital Twin | Ronin Saxena · Engineering Portfolio">
+    <meta property="og:description" content="Drive an illustrative HazardScout rover in a simulated industrial test bay.">
+    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Ronin Saxena · Engineering portfolio with a layered processor">
+    <meta property="og:url" content="https://ronin-portfolio-phi.vercel.app/twin.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ronin Saxena">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HazardScout Digital Twin | Ronin Saxena · Engineering Portfolio">
+    <meta name="twitter:description" content="Drive an illustrative HazardScout rover in a simulated industrial test bay.">
+    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <script src="scripts/theme.js"></script>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/motion.css">
+    <script defer src="scripts/motion.js"></script>
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+    <script defer src="scripts/twin.js"></script>
+    <link rel="icon" type="image/svg+xml" href="assets/images/rs.svg">
+    <link rel="stylesheet" href="styles/console.css">
+    <script defer src="scripts/console.js"></script>
+    <link rel="stylesheet" href="styles/twin.css">
+    <link rel="stylesheet" href="styles/showcase.css">
+    <script defer src="scripts/showcase.js"></script>
+    <link rel="stylesheet" href="styles/extras.css">
+    <script defer src="scripts/extras.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- The same navigation appears on every page. The mobile menu uses native HTML. -->
+    <header>
+      <div class="wrap bar">
+        <a href="index.html" aria-label="Ronin Saxena home"><svg class="logo" aria-hidden="true" viewBox="0 0 70 40"><path fill="#f8fafc" d="M1 36 9 4h22c16 0 11 20-1 21l7 11H26L16 19h11c5 0 6-7 2-7H16l-6 24Z"/><path fill="#48adff" d="M69 4H50c-12 0-17 19-5 19h10c3 0 2 5-2 5H37l5 8h12c12 0 17-20 5-20H48c-2 0-1-4 3-4h16Z"/></svg></a>
+        <nav aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="lab.html" aria-current="page">Engineering Lab</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <details class="mobile">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="skills.html">Skills</a>
+            <a href="achievements.html">Achievements</a>
+            <a href="lab.html" aria-current="page">Engineering Lab</a>
+          <a href="contact.html">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+<section id="station" aria-label="HazardScout simulator">
+<div class="hs-title"><div><small>HAZARDSCOUT / TEST BAY 01</small><h1>Rover control</h1></div><span>Interactive simulation — simulated sensor data</span></div>
+<div class="hs-grid">
+<div>
+<div class="feed"><canvas id="world" tabindex="0" aria-label="Rover viewport. Select Start, then use WASD or the joystick."></canvas>
+<div id="osd"></div><div id="alert" role="status"></div>
+<div id="stick" aria-label="Drag to steer"><i></i></div>
+<div id="startPanel"><button class="btn primary" id="start">Start simulation →</button></div></div>
+<div class="hs-tools">
+<button id="pause">Start</button><button id="brake">Brake</button><button id="camera">Camera · Chase</button><button id="reset">Reset</button><button id="full">Fullscreen</button><button id="inspect">Inspect rover</button>
+</div>
+<p class="help">WASD or arrows to drive · Space to brake · C camera · R reset · F fullscreen · P pause. Focus the viewport to use keys. Drag in Orbit to look around.</p>
+<div id="inspection" hidden><h2>Component inspection</h2><p>Illustrative hardware · select a label or a part on the rover. Drag to orbit, pinch or scroll to zoom. Right-drag or use two fingers to pan.</p>
+<div class="hs-tools" id="parts"></div><p id="partInfo" aria-live="polite"></p>
+<div class="hs-tools"><button id="split">Explode</button><button id="isolate">Isolate</button><a href="lab.html?exp=cad&model=hazardscout">Original CAD ↗</a><a href="projects/hazardscout.html#architecture">Project notes ↗</a></div></div>
+<div class="mission"><label>Route <select id="route"><option>Free exploration</option><option>Four-part inspection</option></select></label><p id="objective"></p>
+<p>Map · White outlines mark obstacles, gold marks the gas zone, blue marks the ramp, and green marks home. Cross the two purple gates for the obstacle challenge.</p></div>
+</div>
+<aside><div class="hs-title"><small>TELEMETRY</small><output id="clock">00:00</output></div>
+<div id="readings"></div>
+<canvas id="graph" width="640" height="96" aria-label="Recent relative gas and forward range"></canvas>
+<small>GOLD / GAS INDEX　 BLUE / RANGE</small>
+<canvas id="map" width="620" height="410" aria-label="Bay map with rover trail, home and detected hazards"></canvas>
+<small>EVENTS / SIMULATED THRESHOLDS</small><ol id="events" aria-live="polite"></ol></aside>
+</div><p class="help">Illustrative vehicle and environment. Battery, radio, distances and gas response follow a simplified model. These values have no physical calibration or safety use.</p>
+</section>
+
+    </main>
+    <!-- Footer links work from the project subfolder too. -->
+    <footer class="wrap">
+      <span>© 2026 Ronin Saxena</span><a class="linkedin" href="https://www.linkedin.com/in/roninsaxena/"><b aria-hidden="true">in</b> LinkedIn</a><a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

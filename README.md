@@ -6,6 +6,7 @@ I build robots and software. This portfolio brings together seven projects, from
 
 ## Try the lab
 
+- [Drive the HazardScout digital twin](https://ronin-portfolio-phi.vercel.app/twin.html) with WASD or the on-screen joystick. All readings and hazards are simulated.
 - [Inspect HazardScout](https://ronin-portfolio-phi.vercel.app/lab.html?exp=cad&model=hazardscout) — separate the rover assembly and isolate its components.
 - [Tune a line follower](https://ronin-portfolio-phi.vercel.app/lab.html?exp=pid) — adjust PID gains and watch the robot respond to eight infrared sensors.
 - [Train a neural network](https://ronin-portfolio-phi.vercel.app/lab.html?exp=neural) — compare XOR predictions with and without a hidden layer.
