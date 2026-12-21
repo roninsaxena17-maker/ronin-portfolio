@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LLM Pipeline Explorer | Ronin Saxena · Engineering Portfolio</title>
+    <meta name="description" content="An interactive tool for breaking text into tokens and comparing sentences by spelling or meaning in 3D.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../motion.css">
+    <script defer src="../motion.js"></script>
+    <link rel="icon" type="image/svg+xml" href="../rs.svg">
+    <link rel="stylesheet" href="../console.css">
+    <script defer src="../console.js"></script>
+  <link rel="stylesheet" href="../lab.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- The same navigation appears on every page. The mobile menu uses native HTML. -->
+    <header>
+      <div class="wrap bar">
+        <a href="../index.html" aria-label="Ronin Saxena home"><svg class="logo" aria-hidden="true" viewBox="0 0 70 40"><path fill="#f8fafc" d="M1 36 9 4h22c16 0 11 20-1 21l7 11H26L16 19h11c5 0 6-7 2-7H16l-6 24Z"/><path fill="#48adff" d="M69 4H50c-12 0-17 19-5 19h10c3 0 2 5-2 5H37l5 8h12c12 0 17-20 5-20H48c-2 0-1-4 3-4h16Z"/></svg></a>
+        <nav aria-label="Main">
+          <a href="../index.html">Home</a>
+          <a href="../about.html">About</a>
+          <a href="../projects.html" class="active">Projects</a>
+          <a href="../skills.html">Skills</a>
+          <a href="../achievements.html">Achievements</a>
+          <a href="../lab.html">Engineering Lab</a>
+          <a href="../contact.html">Contact</a>
+        </nav>
+        <details class="mobile">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile">
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About</a>
+            <a href="../projects.html" class="active">Projects</a>
+            <a href="../skills.html">Skills</a>
+            <a href="../achievements.html">Achievements</a>
+            <a href="../lab.html">Engineering Lab</a>
+          <a href="../contact.html">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div class="crumb">
+        <a href="../projects.html">All projects</a> / Individual · Live demo
+      </div>
+      <div class="feature">
+        <div>
+          <h1>LLM Pipeline Explorer</h1>
+          <p>An interactive tool for breaking text into tokens and comparing sentences by spelling or meaning in 3D.</p>
+          <ul class="tags">
+            <li>JavaScript</li>
+            <li>Plotly.js</li>
+            <li>Transformers.js</li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="https://llm-pipeline-explorer-delta-olive.vercel.app/" target="_blank" rel="noopener">Open live demo</a>
+            <a class="btn" href="https://github.com/roninsaxena17-maker/llm-pipeline-explorer" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+        <figure>
+          <img src="../assets/images/llm-pipeline.svg" alt="The cat sat on the mat and The bat sat on the mat score 0.909 for spelling similarity.">
+          <figcaption>Changing one letter leaves most three-character groups intact.</figcaption>
+        </figure>
+      </div>
+      <div class="actions experiments"><a class="btn" href="../lab.html">Engineering Lab</a><a class="btn" href="../lab.html?exp=neural">Try Neural</a></div>
+      <div id="gallery" data-project="llm-pipeline"></div><script defer src="../media.js"></script>
+      <div class="rows">
+        <section>
+          <h2>The question</h2>
+          <p>Which sentence is closer to “The cat sat on the mat.”? Try “The bat sat on the mat.” and “A kitten rested on the rug.” Switch modes to see how the ranking changes.</p>
+        </section>
+        <section>
+          <h2>Tokenization</h2>
+          <p>I built a tokenizer that counts words, assigns IDs and splits unfamiliar words into smaller pieces. Dragging the vocabulary slider updates the tokens as you go.</p>
+        </section>
+        <section>
+          <h2>Comparing sentences</h2>
+          <p>Spelling mode counts three-character groups in 64 buckets. Meaning mode runs MiniLM in the browser through Transformers.js. Both modes use cosine similarity to rank pairs.</p>
+        </section>
+        <section>
+          <h2>Exploring in 3D</h2>
+          <p>I used principal component analysis to project each vector onto three axes for Plotly.js. The rankings use the full vectors because the projection loses some detail. Add a sentence to see its orange dot and its three closest matches.</p>
+        </section>
+      </div>
+      <a class="btn" href="llm-playground.html">Next project · LLM Playground</a>
+    </main>
+    <!-- Footer links work from the project subfolder too. -->
+    <footer class="wrap">
+      <span>© 2026 Ronin Saxena</span><a class="linkedin" href="https://www.linkedin.com/in/roninsaxena/"><b aria-hidden="true">in</b> LinkedIn</a><a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

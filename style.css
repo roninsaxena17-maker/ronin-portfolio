@@ -1,0 +1,721 @@
+/* Change these shared colours and sizes to restyle the whole site. */
+:root {
+  --night: #080d18;
+  --panel: #111827;
+  --blue: #3b82f6;
+  --cyan: #22d3ee;
+  --white: #f8fafc;
+  --grey: #94a3b8;
+  --line: #ffffff20;
+  --link: #75b7ff;
+  --gap: clamp(1rem,2vw,1.6rem);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--white);
+  font: 1rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+
+.wrap {
+  width: min(86%,1180px);
+  margin: auto;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+a:hover {
+  color: var(--cyan);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 5px;
+}
+
+.skip {
+  position: fixed;
+  top: -10rem;
+  left: 2rem;
+  z-index: 5;
+  background: var(--panel);
+  padding: .7rem;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+h1,h2,h3,p,figure,ul {
+  margin: 0;
+}
+
+h1,h2 {
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem,5.3vw,4.8rem);
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: clamp(1.85rem,2.7vw,2.4rem);
+}
+
+p {
+  color: #b5c1d3;
+  max-width: 65ch;
+}
+
+strong {
+  color: var(--white);
+}
+
+/* The header stays visible while the page moves beneath it. */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #080d18ed;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar,nav,.actions,.social,.social span,.linkedin,.btn,.heading,footer,.available {
+  display: flex;
+  align-items: center;
+}
+
+.bar,.heading {
+  justify-content: space-between;
+}
+
+.bar {
+  height: 5rem;
+}
+
+.logo {
+  width: 3.7rem;
+  height: auto;
+  display: block;
+}
+
+nav {
+  gap: clamp(1.4rem,3vw,3rem);
+}
+
+nav a,footer a,.linkedin {
+  color: #bdc8d9;
+}
+
+nav a {
+  position: relative;
+  font-size: .94rem;
+  font-weight: 500;
+  padding: .55rem 0;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform .22s;
+}
+
+nav a:is(:hover,[aria-current],.active)::after {
+  transform: scaleX(1);
+}
+
+nav a:is([aria-current],.active) {
+  color: var(--white);
+}
+
+nav a:last-child {
+  border: 1px solid #5887c5;
+  border-radius: 10px;
+  padding: .48rem 1.25rem;
+  color: #cfe7ff;
+}
+
+nav a:last-child::after,.mobile {
+  display: none;
+}
+
+nav a:last-child:is(:hover,[aria-current]) {
+  background: #22447b;
+}
+
+main {
+  min-height: 72vh;
+  padding-bottom: 5rem;
+  animation: enter .55s ease-out;
+}
+
+@keyframes enter {from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+}
+/* The processor artwork fades into the page at its edges. */
+.hero {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  position: relative;
+  align-items: center;
+  min-height: clamp(530px,43vw,610px);
+  padding: 3rem 0;
+}
+
+.hero>div,.feature>div {
+  min-width: 0;
+}
+
+.hero>div {
+  position: relative;
+  z-index: 1;
+}
+
+.art {
+  width: 115%;
+  margin: -9% 0 -9% -9%;
+  mask-image: radial-gradient(ellipse,#000 49%,transparent 72%);
+  pointer-events: none;
+}
+
+.available {
+  font-size: .9rem;
+  color: #c1cfdf;
+  gap: .68rem;
+}
+
+.available::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #49e4ab;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #49e4ab14,0 0 12px #49e4ab66;
+  margin-left: 5px;
+}
+
+.hero h1 {
+  font-size: clamp(3.1rem,6vw,5.25rem);
+  margin: 1.45rem 0 1.1rem;
+  line-height: 1.04;
+  letter-spacing: -.06em;
+}
+
+.hero h1 span {
+  display: block;
+  width: fit-content;
+  background: linear-gradient(105deg,#5992ff 4%,#37b6ff 65%,#49e3ee);
+  color: transparent;
+  background-clip: text;
+  padding: 0 .05em .05em 0;
+}
+
+.hero p,.intro p,.feature p,.contact p,.focus p {
+  font-size: clamp(1.1rem,1.55vw,1.35rem);
+  line-height: 1.55;
+  letter-spacing: -.012em;
+}
+
+.hero p {
+  max-width: 24em;
+}
+
+.actions {
+  gap: .9rem;
+  flex-wrap: wrap;
+  margin: 2rem 0 1.65rem;
+}
+
+.btn,.contact .linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  border: 1px solid #374459;
+  background: #111827a8;
+  border-radius: 10px;
+  color: var(--white);
+  font-weight: 600;
+  font-size: .95rem;
+  padding: .8rem 1.32rem;
+  transition: transform .2s,border-color .2s,background .2s;
+}
+
+.primary,.contact .linkedin {
+  background: linear-gradient(#347cfa,#205fd9);
+  border-color: var(--blue);
+  box-shadow: 0 5px 24px #2563eb30;
+}
+
+.btn:hover,.contact .linkedin:hover {
+  transform: translateY(-3px);
+  border-color: var(--link);
+  background: #184fab;
+}
+
+.social {
+  flex-wrap: wrap;
+}
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+.profile-link:hover,.profile-link:focus-visible {
+  color: var(--link);
+}
+.contact a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.social,.linkedin,.social span {
+  gap: .6rem;
+  font-size: .94rem;
+}
+
+.social,.meta,.note,figcaption,footer,.crumb {
+  color: var(--grey);
+}
+
+.social span {
+  margin-left: .7rem;
+  border-left: 1px solid #354055;
+  padding-left: 1.25rem;
+  line-height: 1.2;
+}
+
+.linkedin b {
+  background: #c7d3e3;
+  color: var(--night);
+  border-radius: 3px;
+  font: bold 16px/19px Arial;
+  text-align: center;
+  width: 19px;
+}
+
+.contact b {
+  background: white;
+  color: #205fd9;
+}
+
+/* The full card is clickable. The image zooms inside its frame. */
+.featured,.focus,footer,.rows section {
+  border-top: 1px solid var(--line);
+}
+
+.featured,.focus {
+  padding-top: 2.6rem;
+}
+
+.heading {
+  margin-bottom: 1.8rem;
+  gap: 1rem;
+}
+
+.heading a,.view,.focus a {
+  font-size: .96rem;
+  font-weight: 600;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--gap);
+}
+
+.featured .cards {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+
+article,.skills section {
+  border: 1px solid var(--line);
+  background: linear-gradient(140deg,var(--panel),#0c1423);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  transition: transform .3s,border-color .3s;
+}
+
+article,.copy {
+  display: flex;
+  flex-direction: column;
+}
+
+article:is(:hover,:focus-within) {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+}
+
+.image {
+  overflow: hidden;
+}
+
+.image img {
+  aspect-ratio: 1.75;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+article:hover img {
+  transform: scale(1.055);
+}
+
+.copy,.skills section {
+  padding: clamp(1.2rem,2vw,2rem);
+  flex: 1;
+}
+
+.meta,.note,figcaption {
+  font-size: .86rem;
+}
+
+.cards h2,.rows h2 {
+  font-size: 1.5rem;
+  letter-spacing: -.03em;
+}
+
+.cards h2 {
+  margin: .65rem 0 .9rem;
+}
+
+.copy p {
+  flex: 1;
+}
+
+.tags {
+  display: flex;
+  gap: .45rem;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+  margin: 1.3rem 0;
+}
+
+.tags li {
+  font-size: .875rem;
+  color: #bfdaff;
+  padding: .2rem .65rem;
+  border-radius: 7px;
+  background: #3b82f616;
+  border: 1px solid #3b82f630;
+}
+
+.view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.note,figcaption {
+  margin-top: .8rem;
+}
+
+.focus {
+  margin-top: 3rem;
+}
+
+.focus p,.feature p,.intro p {
+  margin: 1.3rem 0;
+}
+
+/* Interior pages share headings, two-column rows and spacing. */
+.intro,.contact {
+  padding: 5rem 0 3rem;
+  background: radial-gradient(ellipse at 25% 0%,#16459138,transparent 70%);
+}
+
+.label,h3 {
+  font-size: .875rem;
+  color: var(--link);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.intro h1,.contact h1 {
+  margin-top: 1rem;
+}
+
+.skills svg {
+  color: var(--cyan);
+  width: 2rem;
+  height: 2rem;
+}
+
+.skills h3 {
+  margin-top: 1.6rem;
+}
+
+.skills ul {
+  margin: .7rem 0;
+}
+
+.rows section,.feature {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.rows p {
+  font-size: 1.1rem;
+}
+
+.rows p a {
+  display: block;
+  margin-top: .7rem;
+}
+
+.rows {
+  margin-bottom: 1rem;
+}
+
+.feature {
+  grid-template-columns: 1fr 45%;
+  align-items: center;
+  padding: 3rem 0;
+}
+
+.feature h1 {
+  font-size: clamp(2.3rem,4.4vw,4rem);
+}
+
+figure img,.portrait {
+  border-radius: var(--radius);
+}
+
+.crumb {
+  padding-top: 3rem;
+}
+
+.bio .intro {
+  padding: 0;
+  background: none;
+}
+
+.portrait {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  background: radial-gradient(ellipse,#163260,transparent 73%),var(--panel);
+}
+
+.portrait .logo {
+  width: 38%;
+}
+
+.contact {
+  padding: clamp(4rem,10vw,10rem) 0;
+}
+
+.contact p {
+  max-width: 49ch;
+  margin: 1.7rem 0;
+}
+
+footer {
+  padding: 2rem 0;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+  font-size: .92rem;
+}
+
+footer span {
+  margin-right: auto;
+}
+
+/* On small screens, stack the columns and use the built-in menu. */
+@media(max-width:980px) {
+  .wrap {
+  width: 90%;
+}
+
+  .featured .cards {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+  .btn {
+  padding: .75rem .9rem;
+}
+
+  .hero h1 {
+  font-size: 6.6vw;
+}
+
+  .art {
+  width: 111%;
+}
+
+}
+@media(max-width:800px) {
+  .bar {
+  height: 4.2rem;
+}
+
+  .bar>nav {
+  display: none;
+}
+
+  .mobile {
+  display: block;
+}
+
+  summary {
+  cursor: pointer;
+  padding: .55rem 1rem;
+  border: 1px solid #364763;
+  border-radius: 10px;
+}
+
+  nav {
+  max-height: calc(100dvh - 4.2rem);
+  overflow: auto;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--panel);
+  padding: 1rem 5%;
+  align-items: stretch;
+  flex-direction: column;
+  gap: .35rem;
+  box-shadow: 0 1rem 2rem #0007;
+}
+
+  .hero,.feature,.rows section {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+  .hero {
+  padding: 3rem 0 0;
+}
+
+  .hero h1 {
+  font-size: clamp(2.4rem,11.7vw,4.6rem);
+}
+
+  .art {
+  width: min(100%,430px);
+  margin: -1rem auto 0;
+}
+
+  .intro {
+  padding: 3rem 0 1rem;
+}
+
+  .feature {
+  padding: 2rem 0;
+}
+
+  .portrait {
+  min-height: 240px;
+}
+
+  .heading {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+}
+@media(max-width:650px) {
+  .cards,.featured .cards {
+  grid-template-columns: 1fr;
+}
+
+  .actions {
+  gap: .55rem;
+}
+
+  .actions a {
+  font-size: .875rem;
+  padding: .8rem .72rem;
+  gap: .4rem;
+}
+
+  .heading h2 {
+  font-size: 1.6rem;
+}
+
+  .heading a {
+  font-size: .875rem;
+}
+
+  .social span {
+  padding-left: .85rem;
+  margin-left: .2rem;
+}
+
+  footer span {
+  width: 100%;
+}
+
+}
+@media(max-width:385px) {
+  .actions a {
+  width: 100%;
+}
+
+  .social,.social a {
+  font-size: .85rem;
+}
+
+}
+/* Respect visitors who prefer less motion. */
+@media(prefers-reduced-motion:reduce) {
+  html {
+  scroll-behavior: auto;
+}
+
+  *,*::after {
+  transition: none!important;
+  animation: none!important;
+}
+
+  article:hover img,article:hover,.btn:hover,.contact .linkedin:hover {
+  transform: none;
+}
+
+}
+@media(forced-colors:active) {.hero h1 span {
+  color: CanvasText;
+}
+}

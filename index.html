@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | Ronin Saxena · Engineering Portfolio</title>
+    <meta name="description" content="Home · Explore Ronin Saxena’s robotics, embedded systems and AI work in Bengaluru.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="motion.css">
+    <script defer src="motion.js"></script>
+    <script defer src="processor.js"></script>
+    <link rel="icon" type="image/svg+xml" href="rs.svg">
+    <link rel="stylesheet" href="console.css">
+    <script defer src="console.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- The same navigation appears on every page. The mobile menu uses native HTML. -->
+    <header>
+      <div class="wrap bar">
+        <a href="index.html" aria-label="Ronin Saxena home"><svg class="logo" aria-hidden="true" viewBox="0 0 70 40"><path fill="#f8fafc" d="M1 36 9 4h22c16 0 11 20-1 21l7 11H26L16 19h11c5 0 6-7 2-7H16l-6 24Z"/><path fill="#48adff" d="M69 4H50c-12 0-17 19-5 19h10c3 0 2 5-2 5H37l5 8h12c12 0 17-20 5-20H48c-2 0-1-4 3-4h16Z"/></svg></a>
+        <nav aria-label="Main">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="lab.html">Engineering Lab</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <details class="mobile">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="skills.html">Skills</a>
+            <a href="achievements.html">Achievements</a>
+            <a href="lab.html">Engineering Lab</a>
+          <a href="contact.html">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <!-- Introduction and links. The chip opens on hover, tap or keyboard activation. -->
+      <section class="hero">
+        <div>
+          <span class="available">Open to internships</span>
+          <h1>Hi, I’m <span>Ronin Saxena.</span></h1>
+          <p>Building intelligent systems at the intersection of software, hardware and AI.</p>
+          <div class="actions">
+            <a class="btn primary" href="projects.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> View Projects</a><a class="btn" href="assets/resume/Ronin-Saxena.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download Resume</a>
+          </div>
+          <div class="social">
+            <a class="linkedin" href="https://www.linkedin.com/in/roninsaxena/"><b aria-hidden="true">in</b> LinkedIn</a>
+            <a class="profile-link" href="https://github.com/roninsaxena17-maker" aria-label="GitHub profile of Ronin Saxena"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4a4 4 0 0 1 1-2c-4-.4-7-2-7-7a6 6 0 0 1 2-4c-.5-1-.4-2.5 0-4 2 0 4 1 5 2a14 14 0 0 1 4 0c1-1 3-2 5-2 .4 1.5.5 3 0 4a6 6 0 0 1 2 4c0 5-3 6.6-7 7a4 4 0 0 1 1 2v4M9 20c-5 1-4-3-7-3"/></svg> GitHub</a>
+          <a class="profile-link" href="mailto:roninsaxena17@gmail.com" aria-label="Email roninsaxena17@gmail.com"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M2 6l10 7L22 6"/></svg> Email</a>
+            <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Bengaluru, India</span>
+          </div>
+        </div>
+        <button class="processor" type="button" aria-expanded="false" aria-label="Open or close the processor to reveal RS">
+          <img class="art" src="assets/images/processor.webp" alt="" fetchpriority="high">
+          <span class="hint" aria-hidden="true">EXPLORE THE CORE</span>
+        </button>
+      </section>
+      <!-- Featured work -->
+      <section class="featured">
+        <div class="heading">
+          <h2>Featured Projects</h2>
+          <a href="projects.html">View all projects</a>
+        </div>
+        <!-- Copy an article to add a project. Its link covers the card. -->
+        <div class="cards">
+          <article>
+            <div class="image">
+              <img src="assets/images/0.webp" alt="" loading="lazy">
+            </div>
+            <div class="copy">
+              <span class="meta">Individual · Working prototype</span>
+              <h2>HazardScout</h2>
+              <p>A Wi-Fi rover that streams live video and sensor readings to a browser dashboard.</p>
+              <ul class="tags">
+                <li>ESP32</li>
+                <li>ESP32-CAM</li>
+                <li>JavaScript</li>
+              </ul>
+              <a class="view" href="projects/hazardscout.html" aria-label="View project — HazardScout">View project</a>
+              <a class="inspect" href="lab.html?exp=cad&amp;model=hazardscout">Explore in 3D ↗</a>
+            </div>
+          </article>
+          <article>
+            <div class="image">
+              <img src="assets/media/autonomous-car/assembly.webp" alt="Our UAMC car with its steering linkage and onboard electronics" loading="lazy">
+            </div>
+            <div class="copy">
+              <span class="meta">Team · UAMC semifinalists</span>
+              <h2>Autonomous Car</h2>
+              <p>Our entry for IIT Bombay’s Urban Autonomous Mobility Challenge uses camera and depth data to navigate a model road.</p>
+              <ul class="tags">
+                <li>Jetson Orin Nano</li>
+                <li>RealSense</li>
+                <li>OpenCV</li>
+              </ul>
+              <a class="view" href="projects/autonomous-car.html" aria-label="View project — Autonomous Car">View project</a>
+              <a class="inspect" href="lab.html?exp=cad&amp;model=autonomous-car">Explore in 3D ↗</a>
+            </div>
+          </article>
+          <article>
+            <div class="image">
+              <img src="assets/images/2.webp" alt="" loading="lazy">
+            </div>
+            <div class="copy">
+              <span class="meta">Individual · Prototype</span>
+              <h2>PID Line Following Robot</h2>
+              <p>A small robot that reads a line with eight infrared sensors and adjusts its wheel speeds to follow it.</p>
+              <ul class="tags">
+                <li>ESP32</li>
+                <li>QTR-8A</li>
+                <li>PID</li>
+              </ul>
+              <a class="view" href="projects/line-follower.html" aria-label="View project — PID Line Following Robot">View project</a>
+              <a class="inspect" href="lab.html?exp=cad&amp;model=line-follower">Explore in 3D ↗</a>
+            </div>
+          </article>
+        </div>
+        <p class="note">The Autonomous Car photo shows our UAMC build. HazardScout and the line follower are concept illustrations.</p>
+      </section>
+      <!-- Edit the two Currently cards here. -->
+      <section class="instrument invite"><small>INTERACTIVE / 07 EXPERIMENTS</small><h2>Engineering Lab</h2><p>Tune a line follower, inspect my rover assembly or teach a network XOR.</p><a class="btn primary" href="lab.html">Enter the lab ↗</a></section>
+      <section class="now focus" aria-label="Currently">
+        <div class="heading"><h2>Currently</h2></div>
+        <div class="cards">
+          <section>
+            <h3>Currently building</h3>
+            <p>I'm working on autonomous robotic systems, connecting embedded sensors to IoT dashboards and building interactive tools for learning AI.</p>
+            <a href="projects.html">Explore my projects</a>
+          </section>
+          <section>
+            <h3>Currently learning</h3>
+            <p>I'm studying data structures and algorithms, machine learning fundamentals and computer vision. I'm also exploring advanced CAD modelling, robotics and control systems.</p>
+            <a href="skills.html">See my toolkit</a>
+          </section>
+        </div>
+      </section>
+      <section class="focus">
+        <h2>What I’m exploring</h2>
+        <p>I’m a first-year B.Tech CSE (AI) student at Newton School of Technology. I like connecting what a robot sees through its sensors to how it moves, from the shape of its chassis to the code controlling each wheel.</p>
+        <a href="about.html">More about me</a>
+      </section>
+    <section id="github" class="instrument"><h2>GitHub activity</h2><a href="https://github.com/roninsaxena17-maker">@roninsaxena17-maker ↗</a><div id="feed"></div></section>
+      <script defer src="activity.js"></script></main>
+    <!-- Footer links work from the project subfolder too. -->
+    <footer class="wrap">
+      <span>© 2026 Ronin Saxena</span><a class="linkedin" href="https://www.linkedin.com/in/roninsaxena/"><b aria-hidden="true">in</b> LinkedIn</a><a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

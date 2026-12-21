@@ -1,0 +1,79 @@
+/* Shared instrument shell */
+.bar>nav{gap:clamp(14px,2vw,30px)}
+@media(min-width:801px) and (max-width:1050px){.bar>nav{gap:9px}.bar nav a{font-size:12px}.bar .utilities{gap:3px;margin-left:6px}.bar .tool{width:30px}.bar{gap:4px}}
+.inspect{position:relative;z-index:2;font-size:.88rem;color:var(--cyan);width:fit-content;margin-top:8px}
+.experiments{flex-wrap:wrap;margin-block:24px}
+.instrument,#bench aside,.station,.experiment{border:1px solid var(--line);border-radius:18px;background:#0d1626;padding:clamp(14px,2vw,26px);min-width:0}
+.instrument{margin:38px 0;scroll-margin-top:110px}
+#bench{padding:42px 0;min-height:80vh}
+#bench h1{font-size:clamp(30px,4vw,56px);margin:10px 0 22px;line-height:1.12}
+#bench h2,.instrument h2{font-size:1.32rem;margin:10px 0}
+#bench p,.instrument p{color:#adc0d6;font-size:.95rem;margin:10px 0 18px}
+#bench small,.instrument small,.metrics,.readout{font:12px/1.6 ui-monospace,monospace;color:var(--cyan);letter-spacing:.035em}
+#bench a:not(.btn),.instrument a:not(.btn){color:var(--link)}
+.lab-grid,.feed-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr))}
+.experiment{display:flex;flex-direction:column;transition:.25s}
+.experiment:hover,.experiment:focus-within{border-color:var(--blue);transform:translateY(-3px)}
+.experiment p{flex:1}
+.experiment canvas{margin:12px 0;border-radius:10px}
+.experiment .btn,.invite .btn{align-self:start;margin-top:18px}
+.rack{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:14px;align-items:start}
+#bench aside{padding:16px}
+.station{padding:12px}
+#bench canvas{width:100%;display:block;background:#070e1c;border-radius:10px}
+#bench label,.instrument label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:9px 0;color:#cad9ed;font-size:.87rem}
+#bench input[type=number]{width:82px;margin-left:auto}
+#bench input[type=range],.instrument input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
+#bench :is(input,select,button),.instrument button{font:inherit;font-size:.85rem;color:#deefff;background:#142440;border:1px solid #314969;border-radius:8px;padding:8px;max-width:100%}
+#bench select{width:100%}
+#bench button,.instrument button{cursor:pointer;transition:.2s}
+#bench button:hover,.instrument button:hover,#bench button.on,.instrument button.on{background:#184ea2;border-color:#70bdff}
+.tools,.metrics,.strip{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.metrics div{flex:1 0 90px;border-left:2px solid #295995;padding-left:8px;color:#97abc5}
+.metrics b{display:block;font-size:15px;color:white}
+.readout{white-space:pre-wrap;overflow:auto;max-height:240px}
+#bench summary{cursor:pointer;color:var(--link)}
+/* CAD display and selection */
+#viewport{position:relative;overflow:hidden;border-radius:12px}
+#viewport canvas{height:clamp(360px,55vh,650px);touch-action:none}
+#viewport span{position:absolute;font:11px monospace;color:white;background:#072240e0;padding:3px;pointer-events:none;transform:translate(-50%,-50%)}
+#bench #axis{width:82px;height:82px;background:none;position:absolute;bottom:0;left:0;pointer-events:none}
+#parts{max-height:310px;overflow:auto}
+#parts div{display:flex;gap:6px;margin-bottom:4px}
+#parts button{flex:1;text-align:left}
+.rack:fullscreen{background:var(--night);padding:14px;overflow:auto}
+.rack:fullscreen #viewport canvas{height:65vh}
+@media(max-width:850px){.rack{grid-template-columns:100%}.rack aside{grid-row:auto}.rack:fullscreen #viewport canvas{height:48vh}}
+/* GitHub activity and gallery */
+#feed{min-height:140px;overflow-wrap:anywhere}
+#feed img{display:inline;width:44px;height:44px;border-radius:50%;vertical-align:middle}
+.feed-grid>div{padding:12px 0;border-top:1px solid var(--line)}
+.heat{display:grid;grid-template-rows:minmax(22px,max-content) repeat(7,12px);grid-auto-columns:12px;gap:3px;overflow:auto;padding:10px 0;font:11px monospace}
+/* Keep month names on one line above the fixed-size week columns. */
+.heat>span{white-space:nowrap;overflow-wrap:normal;width:max-content;align-self:start;line-height:16px;color:#b5c9df}
+.heat i{border-radius:3px;background:#192840;animation:appearLab .5s ease}
+.heat i:hover{outline:1px solid white}
+#gallery.instrument{min-height:390px;scroll-margin-top:110px}
+.mediaStage{position:relative;overflow:auto;background:#070e19;border-radius:12px;height:clamp(220px,38vw,480px)}
+.mediaStage :is(img,video){display:block;object-fit:contain;width:100%;height:100%;animation:appearLab .32s ease}
+.mediaStage img+img{position:absolute;inset:0}
+.strip img{width:76px;height:48px;object-fit:cover}
+dialog.instrument{background:#0d1626;color:white;margin:auto;width:96vw;max-width:none;max-height:98dvh}
+dialog::backdrop{background:#020813ed}
+dialog .mediaStage{height:65dvh}
+@keyframes appearLab{from{opacity:.15}}
+@media(prefers-reduced-motion:reduce){#bench *, .instrument *{animation:none!important;transition:none!important}}
+#charts{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px;margin-top:14px}
+#charts>*{min-width:0}
+#bench .readout{margin-top:9px}
+@media(max-width:570px){#charts{grid-template-columns:100%}}
+
+@media(prefers-reduced-motion:no-preference){#feed .pending{animation:appearLab .75s alternate infinite}}
+#bench input[type=range]{padding:0;min-height:24px}
+#gallery .strip button{display:grid;justify-items:center;gap:5px}
+#bench .station>div{min-width:0}
+#bench .experiment canvas{aspect-ratio:8/3;height:auto}
+#bench .station canvas:not(#cad,#axis){height:auto}
+#bench #charts canvas{min-width:0}
+
+

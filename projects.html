@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projects | Ronin Saxena · Engineering Portfolio</title>
+    <meta name="description" content="Projects · Explore Ronin Saxena’s robotics, embedded systems and AI work in Bengaluru.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="motion.css">
+    <script defer src="motion.js"></script>
+    <link rel="icon" type="image/svg+xml" href="rs.svg">
+    <link rel="stylesheet" href="console.css">
+    <script defer src="console.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- The same navigation appears on every page. The mobile menu uses native HTML. -->
+    <header>
+      <div class="wrap bar">
+        <a href="index.html" aria-label="Ronin Saxena home"><svg class="logo" aria-hidden="true" viewBox="0 0 70 40"><path fill="#f8fafc" d="M1 36 9 4h22c16 0 11 20-1 21l7 11H26L16 19h11c5 0 6-7 2-7H16l-6 24Z"/><path fill="#48adff" d="M69 4H50c-12 0-17 19-5 19h10c3 0 2 5-2 5H37l5 8h12c12 0 17-20 5-20H48c-2 0-1-4 3-4h16Z"/></svg></a>
+        <nav aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html" aria-current="page">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="lab.html">Engineering Lab</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <details class="mobile">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html" aria-current="page">Projects</a>
+            <a href="skills.html">Skills</a>
+            <a href="achievements.html">Achievements</a>
+            <a href="lab.html">Engineering Lab</a>
+          <a href="contact.html">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div class="intro">
+        <span class="label">Engineering portfolio</span>
+        <h1>Projects</h1>
+        <p>Explore my work in robotics, embedded systems, AI and computer systems.</p>
+      </div>
+      <!-- Copy an article to add a project. Its link covers the card. -->
+      <div class="cards" id="catalog">
+        <article>
+          <div class="image">
+            <img src="assets/images/0.webp" alt="" loading="lazy">
+          </div>
+          <div class="copy">
+            <span class="meta">Individual · Working prototype</span>
+            <h2>HazardScout</h2>
+            <p>A Wi-Fi rover that streams live video and sensor readings to a browser dashboard.</p>
+            <ul class="tags">
+              <li>ESP32</li>
+              <li>ESP32-CAM</li>
+              <li>JavaScript</li>
+            </ul>
+            <a class="view" href="projects/hazardscout.html" aria-label="View project — HazardScout">View project</a>
+              <a class="inspect" href="lab.html?exp=cad&amp;model=hazardscout">Explore in 3D ↗</a>
+          </div>
+        </article>
+        <article>
+          <div class="image">
+            <img src="assets/media/autonomous-car/assembly.webp" alt="Our UAMC car with its steering linkage and onboard electronics" loading="lazy">
+          </div>
+          <div class="copy">
+            <span class="meta">Team · UAMC semifinalists</span>
+            <h2>Autonomous Car</h2>
+            <p>Our entry for IIT Bombay’s Urban Autonomous Mobility Challenge uses camera and depth data to navigate a model road.</p>
+            <ul class="tags">
+              <li>Jetson Orin Nano</li>
+              <li>RealSense</li>
+              <li>OpenCV</li>
+            </ul>
+            <a class="view" href="projects/autonomous-car.html" aria-label="View project — Autonomous Car">View project</a>
+              <a class="inspect" href="lab.html?exp=cad&amp;model=autonomous-car">Explore in 3D ↗</a>
+          </div>
+        </article>
+        <article>
+          <div class="image">
+            <img src="assets/images/2.webp" alt="" loading="lazy">
+          </div>
+          <div class="copy">
+            <span class="meta">Individual · Prototype</span>
+            <h2>PID Line Following Robot</h2>
+            <p>A small robot that reads a line with eight infrared sensors and adjusts its wheel speeds to follow it.</p>
+            <ul class="tags">
+              <li>ESP32</li>
+              <li>QTR-8A</li>
+              <li>PID</li>
+            </ul>
+            <a class="view" href="projects/line-follower.html" aria-label="View project — PID Line Following Robot">View project</a>
+              <a class="inspect" href="lab.html?exp=cad&amp;model=line-follower">Explore in 3D ↗</a>
+          </div>
+        </article>
+        <article>
+          <div class="image">
+            <img src="assets/media/robosoccer/team.webp" style="object-position:50% 30%" alt="Goal Diggers with the RoboSoccer prize cheque" loading="lazy">
+          </div>
+          <div class="copy">
+            <span class="meta">Team · 2nd place · Yugaantar 2026</span>
+            <h2>RoboSoccer</h2>
+            <p>A remote-controlled football robot that placed second among 15 teams on the field at Scaler Techfest.</p>
+            <ul class="tags">
+              <li>Fusion 360</li>
+              <li>CAD</li>
+              <li>Robot control</li>
+            </ul>
+            <a class="view" href="projects/robosoccer.html" aria-label="View project — RoboSoccer">View project</a>
+              <a class="inspect" href="lab.html?exp=cad&amp;model=robosoccer">Explore in 3D ↗</a>
+          </div>
+        </article>
+        <article>
+          <div class="image">
+            <img src="assets/images/llm-pipeline.svg" alt="" loading="lazy">
+          </div>
+          <div class="copy">
+            <span class="meta">Individual · Live demo</span>
+            <h2>LLM Pipeline Explorer</h2>
+            <p>An interactive tool for breaking text into tokens and comparing sentences by spelling or meaning in 3D.</p>
+            <ul class="tags">
+              <li>JavaScript</li>
+              <li>Plotly.js</li>
+              <li>Transformers.js</li>
+            </ul>
+            <a class="view" href="projects/llm-pipeline-explorer.html" aria-label="View project — LLM Pipeline Explorer">View project</a>
+          </div>
+        </article>
+        <article>
+          <div class="image">
+            <img src="assets/images/llm-playground.svg" alt="" loading="lazy">
+          </div>
+          <div class="copy">
+            <span class="meta">Individual · Live demo</span>
+            <h2>LLM Playground</h2>
+            <p>A browser playground for testing prompts, streaming replies from Groq and tracking response time and token usage.</p>
+            <ul class="tags">
+              <li>JavaScript</li>
+              <li>Groq API</li>
+              <li>Server-sent events</li>
+            </ul>
+            <a class="view" href="projects/llm-playground.html" aria-label="View project — LLM Playground">View project</a>
+          </div>
+        </article>
+        <article>
+          <div class="image">
+            <img src="assets/images/digital-detective.svg" alt="A terminal converting 42 into binary and hexadecimal" loading="lazy">
+          </div>
+          <div class="copy">
+            <span class="meta">SNAI · Diwali project</span>
+            <h2>The Digital Detective</h2>
+            <p>Nine missions exploring how computers store data, run programs and communicate over networks.</p>
+            <ul class="tags"><li>Python</li><li>Terminal</li><li>Git</li><li>Networking</li></ul>
+            <a class="view" href="projects/digital-detective.html" aria-label="View project — The Digital Detective">View project</a>
+          </div>
+        </article>
+      </div>
+      <p class="note">The photos show our UAMC car and RoboSoccer team. HazardScout and the line follower are concept illustrations.</p>
+    </main>
+    <!-- Footer links work from the project subfolder too. -->
+    <footer class="wrap">
+      <span>© 2026 Ronin Saxena</span><a class="linkedin" href="https://www.linkedin.com/in/roninsaxena/"><b aria-hidden="true">in</b> LinkedIn</a><a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

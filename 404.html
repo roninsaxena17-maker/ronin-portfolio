@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>if (location.protocol !== 'file:') {const base=document.createElement('base');base.href='/';document.head.append(base);}</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404 | Ronin Saxena · Engineering Portfolio</title>
+    <meta name="description" content="Home · Explore Ronin Saxena’s robotics, embedded systems and AI work in Bengaluru.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="motion.css">
+    <script defer src="motion.js"></script>
+    <script defer src="processor.js"></script>
+    <link rel="icon" type="image/svg+xml" href="rs.svg">
+    <link rel="stylesheet" href="console.css">
+    <script defer src="console.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  </head>
+  <body>
+    <a class="skip" href="index.html#main">Skip to content</a>
+    <!-- The same navigation appears on every page. The mobile menu uses native HTML. -->
+    <header>
+      <div class="wrap bar">
+        <a href="index.html" aria-label="Ronin Saxena home"><svg class="logo" aria-hidden="true" viewBox="0 0 70 40"><path fill="#f8fafc" d="M1 36 9 4h22c16 0 11 20-1 21l7 11H26L16 19h11c5 0 6-7 2-7H16l-6 24Z"/><path fill="#48adff" d="M69 4H50c-12 0-17 19-5 19h10c3 0 2 5-2 5H37l5 8h12c12 0 17-20 5-20H48c-2 0-1-4 3-4h16Z"/></svg></a>
+        <nav aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="lab.html">Engineering Lab</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <details class="mobile">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="skills.html">Skills</a>
+            <a href="achievements.html">Achievements</a>
+            <a href="lab.html">Engineering Lab</a>
+          <a href="contact.html">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main" class="wrap lost">
+      <section class="hero">
+        <div>
+          <span class="label">Signal lost</span>
+          <h1>404 — Signal Lost</h1>
+          <p>The page you're looking for seems to have disconnected from the circuit.</p>
+          <div class="actions">
+            <a class="btn primary" href="index.html">Return Home</a>
+            <button class="btn" id="goBack">Go Back</button>
+            <button class="btn" id="openShell">Open Terminal</button>
+          </div>
+        </div>
+        <button class="processor" type="button" aria-expanded="false" aria-label="Open or close the processor to reveal RS">
+          <img class="art" src="assets/images/processor.webp" alt="" fetchpriority="high">
+          <span class="hint" aria-hidden="true">EXPLORE THE CORE</span>
+        </button>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Ronin Saxena</span><a class="linkedin" href="https://www.linkedin.com/in/roninsaxena/"><b aria-hidden="true">in</b> LinkedIn</a><a href="index.html#main">Back to top</a>
+    </footer>
+    <script>
+      // Freeze root-relative asset URLs before restoring local SVG fragment references.
+      const siteBase=document.querySelector('base');
+      if(siteBase){
+        for(const el of document.querySelectorAll('[href]')) if(el!==siteBase)el.href=el.href;
+        for(const img of document.images)img.src=img.src;
+        siteBase.remove();
+      }
+    </script>
+  </body>
+</html>

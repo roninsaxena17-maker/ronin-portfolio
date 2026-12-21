@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Digital Detective | Ronin Saxena · Engineering Portfolio</title>
+    <meta name="description" content="My SNAI Diwali project explores computer systems through nine missions, including a Python number converter.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../motion.css">
+    <script defer src="../motion.js"></script>
+    <link rel="icon" type="image/svg+xml" href="../rs.svg">
+    <link rel="stylesheet" href="../console.css">
+    <script defer src="../console.js"></script>
+  <link rel="stylesheet" href="../lab.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- The same navigation appears on every page. The mobile menu uses native HTML. -->
+    <header>
+      <div class="wrap bar">
+        <a href="../index.html" aria-label="Ronin Saxena home"><svg class="logo" aria-hidden="true" viewBox="0 0 70 40"><path fill="#f8fafc" d="M1 36 9 4h22c16 0 11 20-1 21l7 11H26L16 19h11c5 0 6-7 2-7H16l-6 24Z"/><path fill="#48adff" d="M69 4H50c-12 0-17 19-5 19h10c3 0 2 5-2 5H37l5 8h12c12 0 17-20 5-20H48c-2 0-1-4 3-4h16Z"/></svg></a>
+        <nav aria-label="Main">
+          <a href="../index.html">Home</a>
+          <a href="../about.html">About</a>
+          <a href="../projects.html" class="active">Projects</a>
+          <a href="../skills.html">Skills</a>
+          <a href="../achievements.html">Achievements</a>
+          <a href="../lab.html">Engineering Lab</a>
+          <a href="../contact.html">Contact</a>
+        </nav>
+        <details class="mobile">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile">
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About</a>
+            <a href="../projects.html" class="active">Projects</a>
+            <a href="../skills.html">Skills</a>
+            <a href="../achievements.html">Achievements</a>
+            <a href="../lab.html">Engineering Lab</a>
+          <a href="../contact.html">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div class="crumb"><a href="../projects.html">All projects</a> / SNAI · Diwali project</div>
+      <div class="feature">
+        <div>
+          <h1>The Digital Detective</h1>
+          <p>How does a computer represent a number? What happens when I request a website? I explored these questions across nine missions for my SNAI Diwali project.</p>
+          <ul class="tags"><li>Python</li><li>Terminal</li><li>Git</li><li>Networking</li></ul>
+          <div class="actions experiments">
+            <a class="btn primary" href="../assets/projects/digital-detective-8015.zip" download>Download project (ZIP)</a>
+            <a class="btn" href="https://github.com/roninsaxena17-maker/digital-detective-8015" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+        <figure><img src="../assets/images/digital-detective.svg" alt="42 in decimal is 101010 in binary and 2A in hexadecimal"></figure>
+      </div>
+      <section class="instrument">
+        <small>MISSION 05 / NUMBERS AND DATA</small>
+        <h2>Try the number converter</h2>
+        <p>I wrote a Python program to convert a positive decimal integer to binary and hexadecimal. This browser version uses the same conversions.</p>
+        <label for="decimal">Decimal integer</label>
+        <input id="decimal" inputmode="numeric" autocomplete="off" maxlength="24" value="42" style="width:min(100%,24rem);border:1px solid #45658c;border-radius:8px;padding:12px;background:var(--night);color:white;font:inherit">
+        <div class="metrics" aria-live="polite" style="overflow-wrap:anywhere">
+          <div>Binary<b id="binary">101010</b></div>
+          <div>Hexadecimal<b id="hex">2A</b></div>
+        </div>
+        <p id="validation" role="status"></p>
+      </section>
+      <script>
+        // Use exact integers to match the Python converter even for long inputs.
+        const decimal = document.getElementById('decimal');
+        decimal.addEventListener('input', () => {
+          const value = decimal.value.trim();
+          const valid = /^[0-9]+$/.test(value) && BigInt(value) > 0n;
+          document.getElementById('binary').textContent = valid ? BigInt(value).toString(2) : '—';
+          document.getElementById('hex').textContent = valid ? BigInt(value).toString(16).toUpperCase() : '—';
+          document.getElementById('validation').textContent = valid ? '' : 'Enter a whole number greater than zero.';
+        });
+      </script>
+      <div class="rows">
+        <section><h2>00–03 · Computer basics</h2><p>I set up my workspace, traced how a computer takes in and processes data, and practised using terminal commands to manage files and inspect permissions.</p></section>
+        <section><h2>04–05 · Programs and data</h2><p>I ran Python scripts, compared compilers and interpreters, and explored how computers encode text and numbers.</p></section>
+        <section><h2>06–07 · Git and networking</h2><p>I practised branching and opening a pull request, tested DNS lookups and documented how a browser requests a web page.</p></section>
+        <section><h2>08 · Final report</h2><p>I reviewed all nine missions and linked each report from the project README. The download includes those notes, the networking exercises and both Python scripts.</p></section>
+      </div>
+      <a class="btn" href="hazardscout.html">Next project · HazardScout</a>
+    </main>
+    <!-- Footer links work from the project subfolder too. -->
+    <footer class="wrap">
+      <span>© 2026 Ronin Saxena</span><a class="linkedin" href="https://www.linkedin.com/in/roninsaxena/"><b aria-hidden="true">in</b> LinkedIn</a><a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

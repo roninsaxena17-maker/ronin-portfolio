@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LLM Playground | Ronin Saxena · Engineering Portfolio</title>
+    <meta name="description" content="A browser playground for testing prompts, streaming replies from Groq and tracking response time and token usage.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../motion.css">
+    <script defer src="../motion.js"></script>
+    <link rel="icon" type="image/svg+xml" href="../rs.svg">
+    <link rel="stylesheet" href="../console.css">
+    <script defer src="../console.js"></script>
+  <link rel="stylesheet" href="../lab.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- The same navigation appears on every page. The mobile menu uses native HTML. -->
+    <header>
+      <div class="wrap bar">
+        <a href="../index.html" aria-label="Ronin Saxena home"><svg class="logo" aria-hidden="true" viewBox="0 0 70 40"><path fill="#f8fafc" d="M1 36 9 4h22c16 0 11 20-1 21l7 11H26L16 19h11c5 0 6-7 2-7H16l-6 24Z"/><path fill="#48adff" d="M69 4H50c-12 0-17 19-5 19h10c3 0 2 5-2 5H37l5 8h12c12 0 17-20 5-20H48c-2 0-1-4 3-4h16Z"/></svg></a>
+        <nav aria-label="Main">
+          <a href="../index.html">Home</a>
+          <a href="../about.html">About</a>
+          <a href="../projects.html" class="active">Projects</a>
+          <a href="../skills.html">Skills</a>
+          <a href="../achievements.html">Achievements</a>
+          <a href="../lab.html">Engineering Lab</a>
+          <a href="../contact.html">Contact</a>
+        </nav>
+        <details class="mobile">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile">
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About</a>
+            <a href="../projects.html" class="active">Projects</a>
+            <a href="../skills.html">Skills</a>
+            <a href="../achievements.html">Achievements</a>
+            <a href="../lab.html">Engineering Lab</a>
+          <a href="../contact.html">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div class="crumb">
+        <a href="../projects.html">All projects</a> / Individual · Live demo
+      </div>
+      <div class="feature">
+        <div>
+          <h1>LLM Playground</h1>
+          <p>A browser playground for testing prompts, streaming replies from Groq and tracking response time and token usage.</p>
+          <ul class="tags">
+            <li>JavaScript</li>
+            <li>Groq API</li>
+            <li>Server-sent events</li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="https://llm-playground-ochre.vercel.app/" target="_blank" rel="noopener noreferrer">Open live demo</a>
+          </div>
+          <p>Try prompt analysis without a key. Sending a prompt requires your own Groq API key.</p>
+        </div>
+        <figure>
+          <img src="../assets/images/llm-playground.svg" alt="Two labeled sentiment examples and a third input waiting for a label.">
+          <figcaption>The analyzer counts the two answered examples and leaves the final question open.</figcaption>
+        </figure>
+      </div>
+      <div class="actions experiments"><a class="btn" href="../lab.html">Engineering Lab</a><a class="btn" href="../lab.html?exp=perceptron">Try Perceptron</a></div>
+      <div id="gallery" data-project="llm-playground"></div><script defer src="../media.js"></script>
+      <div class="rows">
+        <section>
+          <h2>Try an experiment</h2>
+          <p>Start with the sentiment prompt. Delete one example and watch the badge change from few-shot to one-shot. Remove the second example to see what a zero-shot prompt looks like.</p>
+        </section>
+        <section>
+          <h2>How I built it</h2>
+          <p>I built the playground in a single HTML file using plain JavaScript and CSS. The browser calls Groq directly. A set of rules identifies examples and highlights the exact text that triggered each match.</p>
+        </section>
+        <section>
+          <h2>Streaming replies</h2>
+          <p>A network chunk can end halfway through a word or a message. I buffer incomplete events until the next chunk arrives. Pressing Stop cancels the request and keeps the text already on screen.</p>
+        </section>
+        <section>
+          <h2>Inspecting a request</h2>
+          <p>Change the temperature or token limit, then open View code to see the request in Python or curl. The dashboard separates time to first token from total response time and displays token counts reported by Groq.</p>
+        </section>
+      </div>
+      <a class="btn" href="digital-detective.html">Next project · The Digital Detective</a>
+    </main>
+    <!-- Footer links work from the project subfolder too. -->
+    <footer class="wrap">
+      <span>© 2026 Ronin Saxena</span><a class="linkedin" href="https://www.linkedin.com/in/roninsaxena/"><b aria-hidden="true">in</b> LinkedIn</a><a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

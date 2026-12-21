@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HazardScout | Ronin Saxena · Engineering Portfolio</title>
+    <meta name="description" content="A Wi-Fi rover that streams live video and sensor readings to a browser dashboard.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../motion.css">
+    <script defer src="../motion.js"></script>
+    <link rel="icon" type="image/svg+xml" href="../rs.svg">
+    <link rel="stylesheet" href="../console.css">
+    <script defer src="../console.js"></script>
+  <link rel="stylesheet" href="../lab.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- The same navigation appears on every page. The mobile menu uses native HTML. -->
+    <header>
+      <div class="wrap bar">
+        <a href="../index.html" aria-label="Ronin Saxena home"><svg class="logo" aria-hidden="true" viewBox="0 0 70 40"><path fill="#f8fafc" d="M1 36 9 4h22c16 0 11 20-1 21l7 11H26L16 19h11c5 0 6-7 2-7H16l-6 24Z"/><path fill="#48adff" d="M69 4H50c-12 0-17 19-5 19h10c3 0 2 5-2 5H37l5 8h12c12 0 17-20 5-20H48c-2 0-1-4 3-4h16Z"/></svg></a>
+        <nav aria-label="Main">
+          <a href="../index.html">Home</a>
+          <a href="../about.html">About</a>
+          <a href="../projects.html" class="active">Projects</a>
+          <a href="../skills.html">Skills</a>
+          <a href="../achievements.html">Achievements</a>
+          <a href="../lab.html">Engineering Lab</a>
+          <a href="../contact.html">Contact</a>
+        </nav>
+        <details class="mobile">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile">
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About</a>
+            <a href="../projects.html" class="active">Projects</a>
+            <a href="../skills.html">Skills</a>
+            <a href="../achievements.html">Achievements</a>
+            <a href="../lab.html">Engineering Lab</a>
+          <a href="../contact.html">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div class="crumb">
+        <a href="../projects.html">All projects</a> / Individual · Working prototype
+      </div>
+      <!-- Replace the illustration with build photos or video here. -->
+      <div class="feature">
+        <div>
+          <h1>HazardScout</h1>
+          <p>A Wi-Fi rover that streams live video and sensor readings to a browser dashboard.</p>
+          <ul class="tags">
+            <li>ESP32</li>
+            <li>ESP32-CAM</li>
+            <li>JavaScript</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="../assets/images/0.webp" alt="Concept illustration of HazardScout"><figcaption>Concept illustration</figcaption>
+        </figure>
+      </div>
+      <!-- Project notes. Add verified repository and demo links below. -->
+      <div class="actions experiments"><a class="btn primary" href="../lab.html?exp=cad&amp;model=hazardscout">Explore in 3D</a><a class="btn" href="../lab.html">Engineering Lab</a></div>
+      <div id="gallery" data-project="hazardscout"></div><script defer src="../media.js"></script>
+      <div class="rows">
+        <section>
+          <h2>The problem</h2>
+          <p>How can an operator inspect a space from a distance and still see what the sensors are picking up?</p>
+        </section>
+        <section>
+          <h2>My contribution</h2>
+          <p>I designed the chassis and circuit, then built the web dashboard in HTML, CSS and JavaScript. I can steer the rover while watching the live camera feed.</p>
+        </section>
+        <section>
+          <h2>Hardware and design</h2>
+          <p>The ESP32-CAM supplies video. An MQ-2 sensor responds to gases and smoke, an ultrasonic sensor measures distance, and an inertial sensor tracks motion.</p>
+        </section>
+        <section>
+          <h2>Design challenge</h2>
+          <p>Switching between a video window and a separate sensor display would make driving harder. I put the controls, readings and hazard indicators in one view.</p>
+        </section>
+        <section>
+          <h2>Results and next steps</h2>
+          <p>The prototype works over Wi-Fi. A useful next test would be to measure how quickly readings and video update together.</p>
+        </section>
+      </div>
+      <a class="btn" href="autonomous-car.html">Next project · Autonomous Car</a>
+    </main>
+    <!-- Footer links work from the project subfolder too. -->
+    <footer class="wrap">
+      <span>© 2026 Ronin Saxena</span><a class="linkedin" href="https://www.linkedin.com/in/roninsaxena/"><b aria-hidden="true">in</b> LinkedIn</a><a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>
