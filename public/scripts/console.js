@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
-  const root = new URL('.', document.querySelector('.lost') && location.protocol!=='file:' && location.protocol!=='about:' ? location.origin+'/' : document.currentScript.src);
+  const root = new URL('../', document.currentScript.src);
   const path = file => new URL(file,root).href;
   const motion = matchMedia('(prefers-reduced-motion:no-preference)');
   const email = 'roninsaxena17@gmail.com';

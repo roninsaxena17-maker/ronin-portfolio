@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>HazardScout | Ronin Saxena · Engineering Portfolio</title>
-    <meta name="description" content="A Wi-Fi rover that streams live video and sensor readings to a browser dashboard.">
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../motion.css">
-    <script defer src="../motion.js"></script>
-    <link rel="icon" type="image/svg+xml" href="../rs.svg">
-    <link rel="stylesheet" href="../console.css">
-    <script defer src="../console.js"></script>
-  <link rel="stylesheet" href="../lab.css">
+    <title>PID Line Following Robot | Ronin Saxena · Engineering Portfolio</title>
+    <meta name="description" content="A small robot that reads a line with eight infrared sensors and adjusts its wheel speeds to follow it.">
+    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/motion.css">
+    <script defer src="../scripts/motion.js"></script>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/rs.svg">
+    <link rel="stylesheet" href="../styles/console.css">
+    <script defer src="../scripts/console.js"></script>
+    <link rel="stylesheet" href="../styles/lab.css">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -44,49 +44,49 @@
     </header>
     <main class="wrap" id="main">
       <div class="crumb">
-        <a href="../projects.html">All projects</a> / Individual · Working prototype
+        <a href="../projects.html">All projects</a> / Individual · Prototype
       </div>
       <!-- Replace the illustration with build photos or video here. -->
       <div class="feature">
         <div>
-          <h1>HazardScout</h1>
-          <p>A Wi-Fi rover that streams live video and sensor readings to a browser dashboard.</p>
+          <h1>PID Line Following Robot</h1>
+          <p>A small robot that reads a line with eight infrared sensors and adjusts its wheel speeds to follow it.</p>
           <ul class="tags">
             <li>ESP32</li>
-            <li>ESP32-CAM</li>
-            <li>JavaScript</li>
+            <li>QTR-8A</li>
+            <li>PID</li>
           </ul>
         </div>
         <figure>
-          <img src="../assets/images/0.webp" alt="Concept illustration of HazardScout"><figcaption>Concept illustration</figcaption>
+          <img src="../assets/images/2.webp" alt="Concept illustration of PID Line Following Robot"><figcaption>Concept illustration</figcaption>
         </figure>
       </div>
       <!-- Project notes. Add verified repository and demo links below. -->
-      <div class="actions experiments"><a class="btn primary" href="../lab.html?exp=cad&amp;model=hazardscout">Explore in 3D</a><a class="btn" href="../lab.html">Engineering Lab</a></div>
-      <div id="gallery" data-project="hazardscout"></div><script defer src="../media.js"></script>
+      <div class="actions experiments"><a class="btn primary" href="../lab.html?exp=cad&amp;model=line-follower">Explore in 3D</a><a class="btn" href="../lab.html">Engineering Lab</a><a class="btn" href="../lab.html?exp=pid">Try PID</a></div>
+      <div id="gallery" data-project="line-follower"></div><script defer src="../scripts/media.js"></script>
       <div class="rows">
         <section>
           <h2>The problem</h2>
-          <p>How can an operator inspect a space from a distance and still see what the sensors are picking up?</p>
+          <p>The robot needs to steer back toward the line without repeatedly overshooting it.</p>
         </section>
         <section>
           <h2>My contribution</h2>
-          <p>I designed the chassis and circuit, then built the web dashboard in HTML, CSS and JavaScript. I can steer the rover while watching the live camera feed.</p>
+          <p>I designed the sensor and motor connections and wrote the steering logic for the ESP32.</p>
         </section>
         <section>
           <h2>Hardware and design</h2>
-          <p>The ESP32-CAM supplies video. An MQ-2 sensor responds to gases and smoke, an ultrasonic sensor measures distance, and an inertial sensor tracks motion.</p>
+          <p>A QTR-8A infrared array measures the line position. A TB6612FNG driver controls two N20 geared motors.</p>
         </section>
         <section>
           <h2>Design challenge</h2>
-          <p>Switching between a video window and a separate sensor display would make driving harder. I put the controls, readings and hazard indicators in one view.</p>
+          <p>The controller calculates how far the line is from the centre of the array. It increases one wheel’s speed and decreases the other’s. My initial tuning uses proportional and derivative correction with the integral term set to zero.</p>
         </section>
         <section>
           <h2>Results and next steps</h2>
-          <p>The prototype works over Wi-Fi. A useful next test would be to measure how quickly readings and video update together.</p>
+          <p>The next test is to compare settings on the same corners, recording when the robot loses the line or oscillates.</p>
         </section>
       </div>
-      <a class="btn" href="autonomous-car.html">Next project · Autonomous Car</a>
+      <a class="btn" href="robosoccer.html">Next project · RoboSoccer</a>
     </main>
     <!-- Footer links work from the project subfolder too. -->
     <footer class="wrap">

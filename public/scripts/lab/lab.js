@@ -115,7 +115,7 @@ if(!active){
  document.title=active[1]+' | Ronin Saxena';
  bench.innerHTML='<a href="lab.html">← Return to lab</a><h1>'+active[1]+'</h1><div class="rack" id="workspace"><div class="station"><div id="screen"></div><div id="tools" class="tools"></div><div class="metrics" id="metrics"></div><div id="extra"></div></div><aside><small>CONTROLS</small><div id="controls"></div><div id="commands" class="tools"></div><div id="guide"></div></aside></div>';
  const script=document.createElement('script');
- script.src=(active[0]==='perceptron'?'neural':active[0])+'.js';
+ script.src='scripts/lab/'+(active[0]==='perceptron'?'neural':active[0])+'.js';
  script.onerror=()=>fill('screen','Experiment unavailable. Check the files and reload.');
  document.head.append(script);
 }
