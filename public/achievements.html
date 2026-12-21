@@ -4,7 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Achievements | Ronin Saxena · Engineering Portfolio</title>
-    <meta name="description" content="Achievements · Explore Ronin Saxena’s robotics, embedded systems and AI work in Bengaluru.">
+    <meta name="description" content="See the RoboSoccer second-place result, IIT Bombay UAMC semifinal entry, certificates and volunteer work.">
+    <link rel="canonical" href="https://ronin-portfolio-phi.vercel.app/achievements.html">
+    <meta name="theme-color" content="#080d18">
+    <meta property="og:title" content="Achievements | Ronin Saxena · Engineering Portfolio">
+    <meta property="og:description" content="See the RoboSoccer second-place result, IIT Bombay UAMC semifinal entry, certificates and volunteer work.">
+    <meta property="og:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Ronin Saxena · Engineering portfolio with a layered processor">
+    <meta property="og:url" content="https://ronin-portfolio-phi.vercel.app/achievements.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ronin Saxena">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Achievements | Ronin Saxena · Engineering Portfolio">
+    <meta name="twitter:description" content="See the RoboSoccer second-place result, IIT Bombay UAMC semifinal entry, certificates and volunteer work.">
+    <meta name="twitter:image" content="https://ronin-portfolio-phi.vercel.app/assets/images/og-preview.png">
+    <script src="scripts/theme.js"></script>
     <link rel="stylesheet" href="styles/style.css">
     <link rel="stylesheet" href="styles/motion.css">
     <script defer src="scripts/motion.js"></script>
@@ -12,6 +29,8 @@
     <link rel="stylesheet" href="styles/console.css">
     <script defer src="scripts/console.js"></script>
     <link rel="stylesheet" href="styles/lab.css">
+    <link rel="stylesheet" href="styles/showcase.css">
+    <script defer src="scripts/showcase.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -43,52 +62,46 @@
       </div>
     </header>
     <main class="wrap" id="main">
-      <div class="intro">
-        <span class="label">Beyond the classroom</span>
-        <h1>Achievements &amp; activities</h1>
+      <div class="intro"><span class="label">Beyond the classroom</span>
+        <h1>Competition highlights</h1>
       </div>
+      <div class="wins">
+        <section class="award silver">
+          <div class="photos"><a class="photo " href="assets/media/robosoccer/team.webp" data-caption="Team Goal Diggers" aria-label="Expand Goal Diggers with the prize cheque"><img src="assets/media/robosoccer/team.webp" alt="Goal Diggers with the prize cheque" width="1600" height="1200" loading="lazy"><span>Team Goal Diggers ↗</span></a><a class="photo " href="assets/media/robosoccer/bot.webp" data-caption="Competition robot" aria-label="Expand RoboSoccer robot on court"><img src="assets/media/robosoccer/bot.webp" alt="RoboSoccer robot on court" width="1272" height="1028" loading="lazy"><span>Competition robot ↗</span></a><a class="photo certificate" href="assets/media/robosoccer/certificate.webp" data-caption="View certificate" aria-label="Expand Second-place Certificate of Merit"><img src="assets/media/robosoccer/certificate.webp" alt="Second-place Certificate of Merit" width="1600" height="1200" loading="lazy"><span>View certificate ↗</span></a></div>
+          <div class="award-body">
+            <strong class="medal"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v6a6 6 0 0 1-12 0V3ZM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5M12 15v5m-5 1h10"/></svg> 2nd place <span> / 15 teams</span></strong>
+            <h2>RoboSoccer</h2>
+            <span class="meta">Yugaantar 2026 · Scaler School of Technology</span>
+            <p>Goal Diggers earned a ₹4,000 team prize. I helped design our robot in CAD and drove it in every match.</p>
+            <div class="actions"><a class="btn" href="projects/robosoccer.html">View project ↗</a><a href="assets/media/robosoccer/certificate.webp" data-open-cert>View certificate ↗</a></div>
+          </div>
+        </section>
+        <section class="award cobalt">
+          <div class="photos"><a class="photo " href="assets/media/autonomous-car/assembly.webp" data-caption="Car assembly" aria-label="Expand UAMC chassis and onboard electronics"><img src="assets/media/autonomous-car/assembly.webp" alt="UAMC chassis and onboard electronics" width="1600" height="1200" loading="lazy"><span>Car assembly ↗</span></a><a class="photo " href="assets/media/autonomous-car/track.webp" data-caption="Track testing" aria-label="Expand Autonomous car on the marked track"><img src="assets/media/autonomous-car/track.webp" alt="Autonomous car on the marked track" width="1200" height="1600" loading="lazy"><span>Track testing ↗</span></a></div>
+          <div class="award-body">
+            <strong class="medal"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h5l4 7M19 2h-5l-4 7M12 9a6 6 0 1 1-.01 0M12 12v6m-3-3h6"/></svg> Semifinalists</strong>
+            <h2>Urban Autonomous Mobility Challenge</h2>
+            <span class="meta">UAMC · Techfest IIT Bombay</span>
+            <p>Our car used camera and depth data to navigate a model road. I worked on CAD and assembly and built a 5 × 3 metre track with obstacles for repeatable tests.</p>
+            <div class="actions"><a class="btn" href="projects/autonomous-car.html">View project ↗</a><a href="lab.html?exp=steering">Try steering ↗</a></div>
+          </div>
+        </section>
+      </div>
+      <h2 class="activities">Leadership, volunteering &amp; activities</h2>
       <div class="rows timeline">
         <section>
-          <div>
-            <h2>RoboSoccer · 2nd place</h2>
-            <a href="assets/media/robosoccer/certificate.webp" target="_blank" rel="noopener" aria-label="Open the full RoboSoccer certificate in a new tab">
-              <img src="assets/media/robosoccer/certificate.webp" width="1600" height="1200" loading="lazy" style="max-width:300px;height:auto;margin-top:1rem;border-radius:12px" alt="Goal Diggers’ second-place RoboSoccer certificate from Scaler’s Yugaantar 2026">
+          <div><h2>Campus Ambassador Program</h2>
+            <a class="photo certificate" href="assets/certificates/sanrakshan-2026.pdf" data-caption="Sanrakshan 2026 · Participation">
+              <img src="assets/certificates/sanrakshan-2026.webp" width="850" height="601" loading="lazy" alt="Ronin Saxena’s certificate of participation"><span>View certificate ↗</span>
             </a>
           </div>
-          <p>Our team, Goal Diggers, placed second among 15 teams at Scaler’s Yugaantar 2026. I helped design the robot in CAD and drove it in every match. <a href="projects/robosoccer.html#gallery">View team photo and certificate ↗</a></p>
+          <p>I participated in the Campus Ambassador Program for Sanrakshan 2026, the Business Sustainability Conclave organised by IIM Lucknow’s Noida Campus. <a href="assets/certificates/sanrakshan-2026.pdf" target="_blank" rel="noopener">Open original PDF ↗</a></p>
         </section>
         <section>
-          <div>
-            <h2>UAMC · Semifinalists</h2>
-            <a href="projects/autonomous-car.html#gallery" aria-label="View UAMC build photos"><img src="assets/media/autonomous-car/assembly.webp" width="1600" height="1200" loading="lazy" style="max-width:300px;height:auto;margin-top:1rem;border-radius:12px" alt="Our four-wheel UAMC car"></a>
-          </div>
-          <p>Our team reached the semifinals of the Urban Autonomous Mobility Challenge at IIT Bombay Techfest. I worked on the CAD design and assembly, built a 5 × 3 metre test track and helped test the car. <a href="projects/autonomous-car.html">Explore the car ↗</a></p>
+          <div><h2>Build Bengaluru 2.0</h2><a class="photo " href="assets/media/hackbriven/build-bengaluru.webp" data-caption="Hackbriven volunteer" aria-label="Expand Ronin at Build Bengaluru 2.0"><img src="assets/media/hackbriven/build-bengaluru.webp" alt="Ronin at Build Bengaluru 2.0" width="1204" height="1600" loading="lazy"><span>Hackbriven volunteer ↗</span></a></div>
+          <div><span class="meta">Hackbriven volunteer · 21–22 November</span><p>I helped run the 24-hour hackathon at Newton School of Technology in Bengaluru. I coordinated registration, seating and food distribution, and guided participants to the judges.</p></div>
         </section>
-        <section>
-          <div>
-            <h2>Campus Ambassador Program</h2>
-            <a href="assets/certificates/sanrakshan-2026.pdf" target="_blank" rel="noopener" aria-label="Open Sanrakshan 2026 participation certificate">
-              <img src="assets/certificates/sanrakshan-2026.webp" width="850" height="601" style="max-width:300px;height:auto;margin-top:1rem;border-radius:12px" loading="lazy" alt="Ronin Saxena’s Sanrakshan 2026 certificate of participation">
-            </a>
-          </div>
-          <p>I participated in the Campus Ambassador Program for Sanrakshan 2026, the Business Sustainability Conclave organised by IIM Lucknow’s Noida Campus. <a href="assets/certificates/sanrakshan-2026.pdf" target="_blank" rel="noopener">View certificate (PDF) ↗</a></p>
-        </section>
-        <section>
-          <div>
-            <h2>Build Bengaluru 2.0</h2>
-            <a href="assets/media/hackbriven/build-bengaluru.webp" target="_blank" rel="noopener" aria-label="Open the full Build Bengaluru 2.0 photo in a new tab">
-              <img src="assets/media/hackbriven/build-bengaluru.webp" width="1204" height="1600" loading="lazy" style="max-width:260px;height:auto;margin-top:1rem;border-radius:12px" alt="Ronin Saxena holding a microphone in front of the Build Bengaluru 2.0 hackathon banner">
-            </a>
-          </div>
-          <div>
-            <span class="meta">Hackbriven volunteer · 21–22 November</span>
-            <p>I helped run the 24-hour hackathon at Newton School of Technology in Bengaluru. I coordinated registration, seating and food distribution, and guided participants to the judges.</p>
-          </div>
-        </section>
-        <section>
-          <h2>NST football team</h2>
-          <p>I represent Newton School of Technology in football and have played in intercollegiate matches.</p>
-        </section>
+        <section><h2>NST football team</h2><p>I represent Newton School of Technology in football and have played in intercollegiate matches.</p></section>
       </div>
     </main>
     <!-- Footer links work from the project subfolder too. -->

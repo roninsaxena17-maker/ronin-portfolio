@@ -101,7 +101,7 @@ function preview(canvas,i){
    (i===5?['[Ro]','[bot]','[ics]']:['> prompt','→','stream_']).forEach((word,j)=>{c.fillStyle=j===Math.floor(f*3)?mint:blue;c.fillText(word,57+130*j,96)});
   }
  }
- paint(.48);canvas.parentElement.onpointermove=e=>paint(clamp(point(e,canvas)[0]/480,0,.99));
+ paint(.48);if(!reduced)canvas.parentElement.onpointermove=e=>paint(clamp(point(e,canvas)[0]/480,0,.99));
 }
 if(!active){
  bench.innerHTML='<small>RS / INTERACTIVE SYSTEMS</small><h1>Engineering Lab</h1><div class="lab-grid"></div>';

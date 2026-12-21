@@ -60,7 +60,7 @@
     const label=add(grid,'span',month);label.style.gridArea='1 / '+col;last=month;
    }
    const cell=add(grid,'i');cell.style.gridArea=(i%7+2)+' / '+col;
-   cell.style.background=['#192840','#173e74','#2163bf','#4099f5','#73e6ff'][d.level];
+   cell.style.background=['var(--empty-day,#192840)','#173e74','#2163bf','#4099f5','#73e6ff'][d.level];
    cell.title=d.date+' · '+d.count+' contributions';cell.onpointerenter=cell.onclick=()=>readout.textContent=cell.title;
   }
  }

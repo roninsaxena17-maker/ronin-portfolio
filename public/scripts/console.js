@@ -54,6 +54,15 @@
   const launcher=control(tools,'Search commands (⌘ / Ctrl + K)','search',openPalette);
   launcher.setAttribute('aria-keyshortcuts','Meta+k Control+k');
   const soundButton=control(tools,'Toggle sound','mute',toggleSound);
+  // Theme controls share the same preference with the terminal and palette.
+  const theme=window.portfolioTheme;
+  const themeButton=control(tools,'Theme','top',e=>{
+    const next=e.shiftKey?'system':document.documentElement.dataset.theme==='light'?'dark':'light';
+    theme.set(next);notify('Theme · '+next);
+  });
+  themeButton.id='themeSwitch';
+  themeButton.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M20 15A9 9 0 0 1 9 3 9.5 9.5 0 1 0 20 15Z"/></svg>';
+  theme.apply();
   const dock=add(document.body,'div','dock');
   const up=control(dock,'Back to top','top',backTop);
   const trigger=control(dock,'Open terminal','terminal',toggleTerminal);
@@ -146,12 +155,21 @@
     control(pair,'Copy email','copy',copyEmail).classList.add('copy-address');
   }
   document.querySelectorAll('a[href^="mailto:"]').forEach(copyBeside);
+  // Always share the public profile even from a local preview.
+  if($('#shareProfile')){
+    $('#shareProfile').onclick=async()=>{
+      const url=$('link[rel=canonical]').href;
+      try{await navigator.clipboard.writeText(url);notify('Profile link copied')}
+      catch{window.prompt('Copy profile link',url)}
+    };
+    $('#printProfile').onclick=()=>window.print();
+  }
   const resume=()=> {
     const a=add(document.body,'a');
     a.href=path('assets/resume/Ronin-Saxena.pdf');a.download='Ronin-Saxena.pdf';a.click();a.remove();
   };
   document.addEventListener('click',e=>{
-    if(e.target.closest('a[download]')) notify('Résumé requested');
+    if(e.target.closest('a[download]')) notify('Download requested');
   });
 
   // A local, allow-listed command interpreter. User input is rendered as text only.
@@ -230,7 +248,7 @@
   const interests='Robotics, embedded systems, AI and software engineering.';
   const external=url=>window.open(url,'_blank','noopener,noreferrer');
   const commands=new Map([
-    ['help',()=>output('Profile   whoami  about  skills  education  experience  achievements\nExplore   projects  ls  cd <section>\nLab       lab  pid  neural  perceptron  steering  cad  models  gallery  github stats\nConnect   contact  github  linkedin  resume\nSystem    date  neofetch  clear  exit\nUse ↑ and ↓ for history, Tab to complete.')],
+    ['help',()=>output('Recruiter   recruiter  overview  quickview\nTheme     theme  theme dark  theme light  theme system\nProfile   whoami  about  skills  education  experience  achievements\nExplore   projects  ls  cd <section>\nLab       lab  pid  neural  perceptron  steering  cad  models  gallery  github stats\nConnect   contact  github  linkedin  resume\nSystem    date  neofetch  clear  exit\nUse ↑ and ↓ for history, Tab to complete.')],
     ['whoami',()=>output(bio+'\n'+interests)],
     ['about',()=>output('I’m a first-year engineering student in Bengaluru. I enjoy the point where a design leaves the screen and starts moving on a workshop floor.')],
     ['skills',()=>output('Python · HTML · CSS · JavaScript · ESP32 · Arduino · Sensors · Motor control · Circuit design · OpenCV · Machine learning · Fusion 360 · CAD · Git · GitHub · VS Code · CLI')],
@@ -253,6 +271,10 @@
   ]);
   // Shared shortcuts for the palette and Ronin OS.
   const experiments={pid:'PID simulator',neural:'Neural network',perceptron:'Perceptron playground',steering:'Steering simulator',cad:'CAD viewer',models:'Models',gallery:'Gallery','github stats':'GitHub stats'};
+  const overview=()=>location.assign(page('Recruiter'));
+  for(const command of ['recruiter','overview','quickview','cd recruiter'])commands.set(command,overview);
+  commands.set('theme',()=>output('Theme · '+theme.mode+' ('+document.documentElement.dataset.theme+')'));
+  for(const mode of theme.choices)commands.set('theme '+mode,()=>{theme.set(mode);output('Theme · '+mode)});
   commands.set('lab',()=>location.assign(page('Lab')));
   for(const key of Object.keys(experiments)) commands.set(key,()=>location.assign(page('Lab')+'?exp='+key));
   commands.set('models',()=>output('HazardScout · Line follower (STL)\nAutonomous Car · RoboSoccer (concepts)\nType cad to inspect.'));
@@ -305,6 +327,8 @@
   const results=add(palette,'div','matches');
   add(palette,'div','keynote','↑ ↓ Navigate     ↵ Select     Esc Close');
   const actions=[
+    ['Navigation','Recruiter · 60-second overview','page',overview],
+    ...theme.choices.map(mode=>['Appearance','Theme '+mode,'page',()=>theme.set(mode)]),
     ...Object.entries(experiments).map(([key,title])=>['Lab',title,'project',()=>{
       if(key==='models'||key==='github stats') openTerminal();
       commands.get(key)();

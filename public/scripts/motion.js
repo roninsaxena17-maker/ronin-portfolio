@@ -55,7 +55,7 @@
       }
     }
   },{rootMargin:'35px 0px'});
-  all('.cards>*,.rows section,.heading,.focus,.feature,.intro p,.contact p,.contact .actions').forEach(item=>{
+  all('.cards>*,.rows section,.heading,.focus,.feature,.award,.podium,.intro p,.contact p,.contact .actions').forEach(item=>{
     if(item.parentNode.matches('.cards')) {
       const index=Array.from(item.parentNode.children).indexOf(item);
       item.style.setProperty('--delay',index%3*65+'ms');
@@ -110,6 +110,25 @@
   wireBoard();
   window.addEventListener('resize',wireBoard);
   document.addEventListener('visibilitychange',()=>circuit.classList.toggle('sleep',document.hidden));
+  // Scroll effects use the existing frame scheduler and never change scroll position.
+  const processor=one('.processor');
+  const timeline=one('.timeline');
+  const clampProgress=n=>Math.min(1,Math.max(0,n));
+  function updateDepth(){
+    const progress=clampProgress(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
+    circuit.style.setProperty('--travel',progress);
+    circuit.style.setProperty('--shift',(-8+16*progress)+'px');
+    if(processor){
+      const t=motion.matches?clampProgress(scrollY/(processor.offsetTop+processor.offsetHeight||1)):0;
+      processor.style.setProperty('--separate',Math.min(1,t*1.6));
+      processor.style.setProperty('--vanish',clampProgress((t-.64)*2.4));
+    }
+    if(timeline){
+      const box=timeline.getBoundingClientRect();
+      timeline.style.setProperty('--draw',motion.matches?clampProgress((innerHeight*.85-box.top)/box.height):1);
+    }
+  }
+  window.addEventListener('resize',scrollUpdate);
   // Schedule a single frame for each batch of scroll and pointer events.
   const aura=document.createElement('div');
   aura.className='aura';
@@ -123,10 +142,11 @@
     frame=0;
     if(scrollChanged) {
       header.classList.toggle('scrolled',scrollY>10);
+      updateDepth();
       for(const image of visibleImages) {
         const box=image.getBoundingClientRect();
         const distance=(box.top+box.height/2-innerHeight/2)/(innerHeight+box.height);
-        image.firstElementChild.style.translate=motion.matches?'0 '+distance*5+'%':'';
+        image.firstElementChild.style.translate=motion.matches&&!image.querySelector('[src*="/media/"]')?'0 '+distance*5+'%':'';
       }
       scrollChanged=false;
     }
@@ -141,7 +161,7 @@
       const box=active.getBoundingClientRect();
       const u=(targetX-box.left)/box.width;
       const v=(targetY-box.top)/box.height;
-      if(active.matches('.cards>*')) {
+      if(active.matches('.cards>*,.photo,.award,.mediaStage,.feature figure')) {
         active.style.setProperty('--x',u*100+'%');
         active.style.setProperty('--y',v*100+'%');
         active.style.setProperty('--rx',(0.5-v)*5+'deg');
@@ -162,7 +182,7 @@
     targetX=e.clientX;
     targetY=e.clientY;
     if(aura.hidden) {x=targetX;y=targetY;aura.hidden=false;}
-    const next=e.target.closest('.cards>*,.btn,.contact .linkedin');
+    const next=e.target.closest('.photo,.award,.cards>*,.btn,.contact .linkedin,.mediaStage');
     if(next!==active) {release();active=next;}
     schedule();
   },{passive:true});

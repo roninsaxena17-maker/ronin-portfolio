@@ -59,3 +59,13 @@ Use assets/media/<key>/ with the four keys above or llm-pipeline and llm-playgro
     {file:'cad.webp',second:'build.webp',type:'compare',title:'CAD vs build',caption:'Drag to compare',alt:'CAD view',secondAlt:'Physical build'}
 
 Use matching camera angles and image dimensions for comparisons. The same format works for before and after. Empty arrays hide the gallery. The original concept illustrations remain in place. Check permissions and remove private information from media before public deployment.
+
+## Recruiter profile, themes and sharing
+
+Keep recruiter.html and the homepage highlights in sync with the projects and competition results. The recruiter profile also has a print layout.
+
+The theme follows the system until a visitor chooses light or dark. Shift-click the theme button or choose System in the command palette to follow the device again. The early theme script reads the rs-theme preference before styles load. Shared overrides live in styles/showcase.css.
+
+The social image is assets/images/og-preview.png (1200 × 630). Keep canonical, Open Graph and Twitter metadata in the HTML of each page. If the production domain changes, update the absolute URLs across all pages.
+
+Project previews use lightweight illustrative layers from scripts/showcase.js. The detailed CAD models remain in the engineering lab. Test certificate zoom, keyboard navigation and the original download after changing achievement media.
