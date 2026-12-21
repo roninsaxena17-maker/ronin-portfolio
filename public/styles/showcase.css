@@ -87,6 +87,8 @@
 .brief dt{font-size:.9rem;font-weight:600}
 .brief .actions{margin-bottom:0}
 /* On-demand exploded illustrations */
+/* Keep the preview and its button below the sticky header, even when the card is idle. */
+.cards article{isolation:isolate}
 .cards .image{position:relative}
 .peek{position:absolute;right:10px;top:10px;background:#07152ded;color:#daefff;border:1px solid #74c5f991;font-size:.75rem;border-radius:9px;z-index:4;padding:8px 11px}
 .peek:hover,.previewing .peek{background:#1153aa;color:#fff}
