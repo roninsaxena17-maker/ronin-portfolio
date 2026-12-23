@@ -23,7 +23,7 @@ Edit the Currently section in index.html. Category IDs in scripts/console.js mat
 
 ## Engineering Lab
 
-Open lab.html. Use the terminal commands lab, pid, neural, cad, steering, perceptron, models, gallery or github stats. The two LLM cards link to the existing live tools. All other experiments run in the browser. The CAD workspace downloads Three.js 0.170.0 and OrbitControls from jsDelivr on demand and requires WebGL 2. Use a static HTTP preview for external model files. No credentials are needed for the lab.
+Open lab.html. Use the terminal commands lab, pid, cad, steering, models, gallery or github stats. The two LLM cards link to the existing live tools. All other experiments run in the browser. The CAD workspace downloads Three.js 0.170.0 and OrbitControls from jsDelivr on demand and requires WebGL 2. Use a static HTTP preview for external model files. No credentials are needed for the lab.
 
 - Try the oval at the default gains, then switch to No PID and press Start again. Select Custom and draw a continuous path from the desired starting point.
 - Try XOR with no hidden layers, then with one five-unit tanh layer. Train to 1,200 epochs in each case. The network uses a reproducible initialisation, sigmoid output and full-batch mean squared error. The step controls inspect a single sample.
